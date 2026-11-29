@@ -1,0 +1,484 @@
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background-color: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    color: orange;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(255, 165, 0, 0.5);
+}
+
+h2 {
+    color: orange;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin: 30px auto 35px;
+    max-width: 800px;
+    padding: 30px;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    background:
+        linear-gradient(#101010, #101010) padding-box,
+        linear-gradient(120deg, orange, #ff5e00, #552200, orange) border-box;
+    background-size: 100% 100%, 300% 300%;
+    animation: neonBorder 6s ease infinite;
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.08);
+    transition: 0.4s ease;
+}
+
+.hero-content:hover {
+    box-shadow: 0 0 25px rgba(255, 165, 0, 0.2);
+    transform: translateY(-4px);
+}
+
+@keyframes neonBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* PROFILE PHOTO */
+
+.hero-content img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid orange;
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.4);
+    transition: 0.4s ease;
+}
+
+.hero-content img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 30px orange;
+}
+
+.hero-content h2 {
+    margin-top: 0;
+    text-align: left;
+}
+
+.hero-content p {
+    text-align: left;
+}
+
+/* TYPING EFFECT */
+
+#typing-text {
+    color: orange;
+    text-shadow: 0 0 8px orange, 0 0 15px rgba(255, 165, 0, 0.5);
+    font-weight: bold;
+}
+
+#typing-text::after {
+    content: "|";
+    color: white;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 22px;
+    margin: 25px auto 40px;
+    background: rgba(20, 20, 20, 0.88);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 165, 0, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    color: orange;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: orange;
+    text-shadow: 0 0 10px orange;
+}
+
+/* =========================
+   CERTIFICATIONS
+========================= */
+
+ul {
+    line-height: 2;
+    font-size: 17px;
+    text-align: left;
+}
+
+/* =========================
+   OLD PROJECT CARD
+========================= */
+
+.project-card {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    border-color: orange;
+    box-shadow: 0 0 18px rgba(255, 165, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+.project-card h3 {
+    color: orange;
+}
+
+/* =========================
+   PUBLIC PROJECTS
+========================= */
+
+.public-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.public-project-card {
+    background: #151515;
+    border: 1px solid #303030;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.public-project-card:hover {
+    transform: translateY(-7px);
+    border-color: orange;
+    box-shadow: 0 10px 35px rgba(255, 152, 0, 0.12);
+}
+
+.public-project-image {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.public-project-card:hover .public-project-image {
+    transform: scale(1.04);
+}
+
+.public-project-content {
+    padding: 20px;
+}
+
+.public-project-content h3 {
+    color: orange;
+    margin-top: 0;
+}
+
+.public-project-content p {
+    color: #bbb;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.project-technologies {
+    font-size: 14px;
+    color: #ffb347 !important;
+}
+
+.public-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.public-project-links a {
+    color: orange;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.public-project-links a:hover {
+    color: white;
+}
+
+.empty-projects {
+    color: #aaa;
+    padding: 20px;
+    border: 1px dashed #444;
+    border-radius: 10px;
+}
+
+/* =========================
+   SOCIAL LINKS
+========================= */
+
+.social-links {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    color: orange;
+    text-decoration: none;
+    border: 1px solid orange;
+    padding: 10px 20px;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+.social-links a:hover {
+    background: orange;
+    color: black;
+    box-shadow: 0 0 15px orange;
+}
+
+/* =========================
+   CONTACT FORM
+========================= */
+
+#contact-form {
+    text-align: left;
+}
+
+input,
+textarea {
+    padding: 10px;
+    width: 250px;
+    max-width: 100%;
+    background: #151515;
+    color: white;
+    border: 1px solid gray;
+    border-radius: 5px;
+    margin-top: 8px;
+}
+
+textarea {
+    height: 100px;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: orange;
+    box-shadow: 0 0 8px rgba(255, 165, 0, 0.3);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    background: orange;
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #ffbd45;
+    box-shadow: 0 0 15px orange;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 25px;
+    border-top: 1px solid #333;
+}
+
+.footer h3 {
+    color: orange;
+}
+
+.footer a {
+    color: orange;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-shadow: 0 0 10px orange;
+}
+
+.copyright {
+    color: gray;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: left;
+        padding: 20px;
+    }
+
+    .hero-content img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .hero-content h2 {
+        text-align: left;
+    }
+
+    .navbar {
+        flex-direction: column;
+        position: relative;
+        top: 0;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+    }
+
+    .social-links {
+        justify-content: flex-start;
+    }
+
+    .public-projects {
+        grid-template-columns: 1fr;
+    }
+
+    .public-project-image {
+        height: 180px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
