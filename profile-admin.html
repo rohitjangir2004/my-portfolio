@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Manage Profile | My Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Hide page until authentication succeeds */
+        body:not(.authenticated) .container {
+            display: none !important;
+        }
+
+        .auth-gate {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: orange;
+            padding: 20px;
+        }
+
+        .auth-gate[hidden] {
+            display: none !important;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: orange;
+        }
+
+        .form-box {
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: orange;
+            box-shadow: 0 0 0 3px #ff980020;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 12px 22px;
+            background: orange;
+            color: black;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffbd45;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .back {
+            background: #333;
+            color: white;
+            margin-left: 8px;
+        }
+
+        #status {
+            color: orange;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-box {
+                padding: 18px;
+            }
+
+            .back {
+                margin-left: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-gate" id="authGate" role="status" aria-live="polite">
+    Verifying admin session...
+</div>
+
+<div class="container">
+
+    <h1>MY PORTFOLIO</h1>
+    <h2>Manage My Profile</h2>
+
+    <div class="form-box">
+
+        <form id="profileForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name"
+                placeholder="Enter your name"
+                maxlength="100" required>
+
+            <label for="about">About Me</label>
+            <textarea id="about"
+                placeholder="Write something about yourself"
+                maxlength="1000"></textarea>
+
+            <label for="skills">My Skills</label>
+            <textarea id="skills"
+                placeholder="Example: HTML, CSS, JavaScript, SQL"
+                maxlength="1000"></textarea>
+
+            <label for="education">Education</label>
+            <textarea id="education"
+                placeholder="Enter your education details"
+                maxlength="1000"></textarea>
+
+            <button type="submit" id="saveButton" disabled>
+                Save Profile
+            </button>
+
+            <button type="button" class="back"
+                id="backButton">
+                Back to Dashboard
+            </button>
+
+        </form>
+
+        <p id="status" role="status" aria-live="polite">
+            Checking admin session...
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+    const API = "http://127.0.0.1:3000";
+
+    const $ = id => document.getElementById(id);
+
+    const form = $("profileForm");
+    const statusText = $("status");
+    const saveButton = $("saveButton");
+    const authGate = $("authGate");
+
+    let authVerified = false;
+
+    // ADMIN SESSION VERIFICATION
+    async function checkAdmin() {
+        authGate.textContent = "Verifying admin session...";
+
+        try {
+            const response = await fetch(API + "/admin/check", {
+                method: "GET",
+                credentials: "include",
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                authVerified = false;
+                window.location.replace("admin.html");
+                return false;
+            }
+
+            const result = await response.json();
+
+            if (result.authenticated !== true) {
+                authVerified = false;
+                window.location.replace("admin.html");
+                return false;
+            }
+
+            authVerified = true;
+
+            document.body.classList.add("authenticated");
+            authGate.hidden = true;
+
+            return true;
+
+        } catch (error) {
+            authVerified = false;
+            document.body.classList.remove("authenticated");
+
+            authGate.textContent =
+                "Unable to connect to backend. Please start your server and try again.";
+
+            console.error("Authentication error:", error);
+
+            return false;
+        }
+    }
+
+    // LOAD PROFILE
+    async function loadProfile() {
+        const allowed = await checkAdmin();
+
+        if (!allowed) return;
+
+        statusText.textContent = "Loading profile...";
+
+        try {
+            const response = await fetch(API + "/profile", {
+                method: "GET",
+                credentials: "include",
+                cache: "no-store"
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                authVerified = false;
+                document.body.classList.remove("authenticated");
+                window.location.replace("admin.html");
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to load profile.");
+            }
+
+            const profile = await response.json();
+
+            $("name").value = profile.name || "";
+            $("about").value = profile.about || "";
+            $("skills").value = profile.skills || "";
+            $("education").value = profile.education || "";
+
+            statusText.textContent =
+                "Admin session verified. Profile loaded.";
+
+            saveButton.disabled = false;
+
+        } catch (error) {
+            statusText.textContent = error.message;
+            console.error("Profile loading error:", error);
+        }
+    }
+
+    // SAVE PROFILE
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!authVerified) {
+            window.location.replace("admin.html");
+            return;
+        }
+
+        saveButton.disabled = true;
+        statusText.textContent = "Saving profile...";
+
+        const profile = {
+            name: $("name").value.trim(),
+            about: $("about").value.trim(),
+            skills: $("skills").value.trim(),
+            education: $("education").value.trim()
+        };
+
+        try {
+            const response = await fetch(API + "/admin/profile", {
+                method: "PUT",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(profile)
+            });
+
+            const result = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                authVerified = false;
+                document.body.classList.remove("authenticated");
+                window.location.replace("admin.html");
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Profile save failed."
+                );
+            }
+
+            statusText.textContent =
+                result.message || "Profile saved successfully!";
+
+        } catch (error) {
+            statusText.textContent = "Error: " + error.message;
+            console.error("Profile saving error:", error);
+
+        } finally {
+            if (authVerified) {
+                saveButton.disabled = false;
+            }
+        }
+    });
+
+    // BACK TO DASHBOARD
+    $("backButton").addEventListener("click", () => {
+        if (authVerified) {
+            window.location.href = "dashboard.html";
+        } else {
+            window.location.replace("admin.html");
+        }
+    });
+
+    // START
+    loadProfile();
+</script>
+
+</body>
+</html>

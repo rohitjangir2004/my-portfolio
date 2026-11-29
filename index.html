@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>My Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+    <!-- HERO SECTION -->
+
+    <header class="hero-content">
+
+        <img src="profile.jpg" alt="My Profile Photo" width="200">
+
+        <div class="hero-text">
+
+            <h1 id="site-title">Welcome to My Portfolio</h1>
+
+            <h2>
+                Hello, I'm
+                <span id="profile-name">a BCA Student</span>
+            </h2>
+
+            <h3 class="typing-line">
+                <span id="typing-text"></span><span class="typing-cursor">|</span>
+            </h3>
+
+            <p id="hero-about">
+                I am a BCA student passionate about technology and web development.
+            </p>
+
+        </div>
+
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="#top" class="logo" id="nav-site-title">MyPortfolio</a>
+
+        <div class="nav-links">
+            <a href="#top">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+    </nav>
+
+    <main>
+
+        <!-- ABOUT -->
+
+        <section class="content-section" id="about-section">
+
+            <h2 id="about">About Me</h2>
+
+            <p id="about-text">
+                Hello! I am a BCA student interested in technology,
+                programming and web development.
+            </p>
+
+        </section>
+
+        <!-- SKILLS -->
+
+        <section class="content-section">
+
+            <h2 id="skills">My Skills</h2>
+
+            <p id="skills-text">
+                SQL, HTML, CSS and JavaScript (Learning)
+            </p>
+
+        </section>
+
+        <!-- EDUCATION -->
+
+        <section class="content-section">
+
+            <h2>Education</h2>
+
+            <p id="education-text">BCA Student</p>
+
+        </section>
+
+        <!-- CERTIFICATIONS -->
+
+        <section class="content-section">
+
+            <h2>My Certifications</h2>
+
+            <ul>
+                <li>Full Stack Web Development</li>
+                <li>Software Development Foundations</li>
+                <li>Software Engineering Practices</li>
+                <li>Information Technology Foundations</li>
+                <li>Web Services Fundamentals</li>
+            </ul>
+
+        </section>
+
+        <!-- DYNAMIC PROJECTS -->
+
+        <section class="content-section projects-section">
+
+            <h2 id="projects">My Projects</h2>
+
+            <p class="section-description">
+                Explore some of my development projects.
+            </p>
+
+            <div id="public-projects" class="public-projects">
+                <p id="projects-loading">Loading projects...</p>
+            </div>
+
+        </section>
+
+        <!-- SOCIAL LINKS -->
+
+        <section class="content-section">
+
+            <h2>My Links</h2>
+
+            <div class="social-links">
+
+                <a href="https://github.com/rohitjangir2004"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/rohit-kumar-jangir-383549395/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section class="content-section">
+
+            <h2 id="contact">Contact Me</h2>
+
+            <p id="contact-email-display"></p>
+
+            <form id="contact-form">
+
+                <label for="name">Your Name:</label>
+                <br>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <br><br>
+
+                <label for="email">Your Email:</label>
+                <br>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <br><br>
+
+                <label for="message">Your Message:</label>
+                <br>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message"
+                    required
+                ></textarea>
+
+                <br><br>
+
+                <button type="submit">Send Message</button>
+
+            </form>
+
+            <p id="contact-status" role="status" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <h3 id="footer-site-title">My Portfolio</h3>
+
+        <p id="footer-tagline">Designed and developed by me.</p>
+
+        <a href="#top">Back to Top ↑</a>
+
+        <p class="copyright">
+            © 2026 <span id="footer-copyright-title">My Portfolio</span>. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script>
+
+        const API = "http://127.0.0.1:3000";
+
+        // --------------------------------
+        // LOAD WEBSITE SETTINGS
+        // --------------------------------
+
+        async function loadWebsiteSettings() {
+
+            try {
+
+                const response = await fetch(API + "/settings");
+
+                if (!response.ok) {
+                    throw new Error("Website settings loading failed");
+                }
+
+                const settings = await response.json();
+
+                if (settings.title) {
+                    document.title = settings.title;
+                }
+
+                const title = settings.title || "My Portfolio";
+
+                document.getElementById("site-title").textContent = title;
+                document.getElementById("nav-site-title").textContent = title;
+                document.getElementById("footer-site-title").textContent = title;
+                document.getElementById("footer-copyright-title").textContent = title;
+
+                // Tagline
+                if (settings.tagline) {
+                    document.getElementById("footer-tagline").textContent =
+                        settings.tagline;
+                }
+
+                // Settings Admin About - Only About Me section
+                if (settings.about) {
+                    document.getElementById("about-text").textContent =
+                        settings.about;
+                }
+
+                // Contact email
+                const emailDisplay =
+                    document.getElementById("contact-email-display");
+
+                if (settings.contactEmail) {
+                    emailDisplay.textContent =
+                        "Email: " + settings.contactEmail;
+                } else {
+                    emailDisplay.textContent = "";
+                }
+
+            } catch (error) {
+
+                console.error("Website settings error:", error);
+
+            }
+
+        }
+
+
+        // --------------------------------
+        // LOAD PROFILE
+        // --------------------------------
+
+        async function loadPublicProfile() {
+
+            try {
+
+                const response = await fetch(API + "/profile");
+
+                if (!response.ok) {
+                    throw new Error("Profile loading failed");
+                }
+
+                const profile = await response.json();
+
+                if (profile.name) {
+                    document.getElementById("profile-name").textContent =
+                        profile.name;
+                }
+
+                // Profile Admin About - Only Hero introduction
+                if (profile.about) {
+                    document.getElementById("hero-about").textContent =
+                        profile.about;
+                }
+
+                if (profile.skills) {
+                    document.getElementById("skills-text").textContent =
+                        profile.skills;
+                }
+
+                if (profile.education) {
+                    document.getElementById("education-text").textContent =
+                        profile.education;
+                }
+
+            } catch (error) {
+
+                console.error("Profile error:", error);
+
+            }
+
+        }
+
+
+        // --------------------------------
+        // PROJECT URL VALIDATION
+        // --------------------------------
+
+        function safeUrl(value) {
+
+            if (!value || typeof value !== "string") {
+                return null;
+            }
+
+            try {
+
+                const url = new URL(value);
+
+                if (
+                    url.protocol === "http:" ||
+                    url.protocol === "https:"
+                ) {
+                    return url.href;
+                }
+
+            } catch (error) {
+                return null;
+            }
+
+            return null;
+
+        }
+
+
+        // --------------------------------
+        // CREATE PROJECT CARD
+        // --------------------------------
+
+        function createProjectElement(project) {
+
+            const card = document.createElement("article");
+            card.className = "public-project-card reveal";
+
+            const imageUrl = safeUrl(project.image);
+
+            if (imageUrl) {
+
+                const image = document.createElement("img");
+
+                image.src = imageUrl;
+                image.alt = project.title || "Project image";
+                image.className = "public-project-image";
+                image.loading = "lazy";
+                image.referrerPolicy = "no-referrer";
+
+                image.addEventListener("error", () => {
+                    image.remove();
+                });
+
+                card.appendChild(image);
+
+            }
+
+            const content = document.createElement("div");
+            content.className = "public-project-content";
+
+            const title = document.createElement("h3");
+            title.textContent = project.title;
+
+            const description = document.createElement("p");
+            description.textContent = project.description;
+
+            const technologies = document.createElement("p");
+            technologies.className = "project-technologies";
+            technologies.textContent =
+                "Technologies: " + project.technologies;
+
+            content.append(title, description, technologies);
+
+            const links = document.createElement("div");
+            links.className = "public-project-links";
+
+            const github = safeUrl(project.githubUrl);
+            const demo = safeUrl(project.liveDemoUrl);
+
+            if (github) {
+
+                const link = document.createElement("a");
+
+                link.href = github;
+                link.textContent = "GitHub ↗";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                links.appendChild(link);
+
+            }
+
+            if (demo) {
+
+                const link = document.createElement("a");
+
+                link.href = demo;
+                link.textContent = "Live Demo ↗";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                links.appendChild(link);
+
+            }
+
+            content.appendChild(links);
+            card.appendChild(content);
+
+            return card;
+
+        }
+
+
+        // --------------------------------
+        // LOAD PROJECTS
+        // --------------------------------
+
+        async function loadPublicProjects() {
+
+            const container =
+                document.getElementById("public-projects");
+
+            try {
+
+                const response = await fetch(API + "/projects");
+
+                if (!response.ok) {
+                    throw new Error("Projects loading failed");
+                }
+
+                const projects = await response.json();
+
+                if (!Array.isArray(projects)) {
+                    throw new Error("Invalid projects data");
+                }
+
+                container.replaceChildren();
+
+                if (projects.length === 0) {
+
+                    const empty = document.createElement("p");
+
+                    empty.className = "empty-projects";
+                    empty.textContent =
+                        "Projects will be showcased here soon.";
+
+                    container.appendChild(empty);
+
+                    return;
+
+                }
+
+                projects.forEach(project => {
+
+                    const card = createProjectElement(project);
+
+                    container.appendChild(card);
+
+                });
+
+                observeRevealElements(
+                    container.querySelectorAll(".reveal")
+                );
+
+            } catch (error) {
+
+                console.error("Projects error:", error);
+
+                container.textContent =
+                    "Unable to load projects right now.";
+
+            }
+
+        }
+
+
+        // --------------------------------
+        // CONTACT FORM
+        // --------------------------------
+
+        document.getElementById("contact-form")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const submitButton =
+                    this.querySelector('button[type="submit"]');
+
+                const contactStatus =
+                    document.getElementById("contact-status");
+
+                const formData = {
+
+                    name: document.getElementById("name").value.trim(),
+
+                    email: document.getElementById("email").value.trim(),
+
+                    message: document.getElementById("message").value.trim()
+
+                };
+
+                submitButton.disabled = true;
+                contactStatus.textContent = "Sending message...";
+
+                try {
+
+                    const response = await fetch(API + "/contact", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(formData)
+
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.message || "Message sending failed."
+                        );
+                    }
+
+                    contactStatus.textContent = result.message;
+
+                    this.reset();
+
+                } catch (error) {
+
+                    contactStatus.textContent =
+                        "Something went wrong. Please try again.";
+
+                    console.error(error);
+
+                } finally {
+
+                    submitButton.disabled = false;
+
+                }
+
+            });
+
+
+        // --------------------------------
+        // TYPING EFFECT
+        // --------------------------------
+
+        const typingText =
+            document.getElementById("typing-text");
+
+        const words = [
+            "BCA Student",
+            "Web Developer",
+            "Learning Full Stack Development"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+
+            const currentWord = words[wordIndex];
+
+            if (isDeleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
+
+            typingText.textContent =
+                currentWord.substring(0, charIndex);
+
+            let speed = isDeleting ? 45 : 90;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+
+                speed = 1500;
+                isDeleting = true;
+
+            } else if (isDeleting && charIndex === 0) {
+
+                isDeleting = false;
+
+                wordIndex = (wordIndex + 1) % words.length;
+
+                speed = 400;
+
+            }
+
+            setTimeout(typeEffect, speed);
+
+        }
+
+
+        // --------------------------------
+        // SCROLL REVEAL
+        // --------------------------------
+
+        let revealObserver = null;
+
+        function observeRevealElements(elements) {
+
+            if (
+                !("IntersectionObserver" in window) ||
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ) {
+
+                elements.forEach(element => {
+                    element.classList.add("active");
+                });
+
+                return;
+
+            }
+
+            if (!revealObserver) {
+
+                revealObserver = new IntersectionObserver((entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("active");
+
+                            revealObserver.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                }, {
+                    threshold: 0.12
+                });
+
+            }
+
+            elements.forEach(element => {
+                revealObserver.observe(element);
+            });
+
+        }
+
+
+        // --------------------------------
+        // INITIALIZE WEBSITE
+        // --------------------------------
+
+        loadWebsiteSettings();
+
+        loadPublicProfile();
+
+        loadPublicProjects();
+
+        typeEffect();
+
+        observeRevealElements(
+            document.querySelectorAll(
+                "main > section, .hero-content, .navbar, .footer"
+            )
+        );
+
+    </script>
+
+</body>
+</html>
