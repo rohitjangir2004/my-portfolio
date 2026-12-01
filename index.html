@@ -7,14 +7,12 @@
     <meta name="theme-color" content="#080808">
 
     <title>My Portfolio</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body id="top">
 
     <!-- HERO SECTION -->
-
     <header class="hero-content">
 
         <img src="profile.jpg" alt="My Profile Photo" width="200">
@@ -37,11 +35,9 @@
             </p>
 
         </div>
-
     </header>
 
     <!-- NAVIGATION -->
-
     <nav class="navbar">
 
         <a href="#top" class="logo" id="nav-site-title">MyPortfolio</a>
@@ -59,7 +55,6 @@
     <main>
 
         <!-- ABOUT -->
-
         <section class="content-section" id="about-section">
 
             <h2 id="about">About Me</h2>
@@ -72,7 +67,6 @@
         </section>
 
         <!-- SKILLS -->
-
         <section class="content-section">
 
             <h2 id="skills">My Skills</h2>
@@ -84,7 +78,6 @@
         </section>
 
         <!-- EDUCATION -->
-
         <section class="content-section">
 
             <h2>Education</h2>
@@ -94,7 +87,6 @@
         </section>
 
         <!-- CERTIFICATIONS -->
-
         <section class="content-section">
 
             <h2>My Certifications</h2>
@@ -109,8 +101,7 @@
 
         </section>
 
-        <!-- DYNAMIC PROJECTS -->
-
+        <!-- PROJECTS -->
         <section class="content-section projects-section">
 
             <h2 id="projects">My Projects</h2>
@@ -126,7 +117,6 @@
         </section>
 
         <!-- SOCIAL LINKS -->
-
         <section class="content-section">
 
             <h2>My Links</h2>
@@ -150,7 +140,6 @@
         </section>
 
         <!-- CONTACT -->
-
         <section class="content-section">
 
             <h2 id="contact">Contact Me</h2>
@@ -167,6 +156,7 @@
                     id="name"
                     name="name"
                     placeholder="Enter your name"
+                    maxlength="100"
                     required
                 >
 
@@ -180,6 +170,7 @@
                     id="email"
                     name="email"
                     placeholder="Enter your email"
+                    maxlength="254"
                     required
                 >
 
@@ -192,6 +183,7 @@
                     id="message"
                     name="message"
                     placeholder="Write your message"
+                    maxlength="5000"
                     required
                 ></textarea>
 
@@ -208,7 +200,6 @@
     </main>
 
     <!-- FOOTER -->
-
     <footer class="footer">
 
         <h3 id="footer-site-title">My Portfolio</h3>
@@ -218,68 +209,106 @@
         <a href="#top">Back to Top ↑</a>
 
         <p class="copyright">
-            © 2026 <span id="footer-copyright-title">My Portfolio</span>. All Rights Reserved.
+            © 2026 <span id="footer-copyright-title">My Portfolio</span>.
+            All Rights Reserved.
         </p>
 
     </footer>
 
     <script>
 
-        const API = "http://127.0.0.1:3000";
-
         // --------------------------------
-        // LOAD WEBSITE SETTINGS
+        // PUBLIC DATA
         // --------------------------------
 
-        async function loadWebsiteSettings() {
+        let publicSettings = {};
+
+        async function loadPublicData() {
 
             try {
 
-                const response = await fetch(API + "/settings");
+                const response = await fetch("./public-data.json", {
+                    cache: "no-store"
+                });
 
                 if (!response.ok) {
-                    throw new Error("Website settings loading failed");
+                    throw new Error("Public data could not be loaded.");
                 }
 
-                const settings = await response.json();
+                const data = await response.json();
 
-                if (settings.title) {
-                    document.title = settings.title;
+                if (!data || typeof data !== "object") {
+                    throw new Error("Invalid public data.");
                 }
+
+                const settings = data.settings || {};
+                const profile = data.profile || {};
+                const projects = Array.isArray(data.projects)
+                    ? data.projects
+                    : [];
+
+                publicSettings = settings;
+
+                // WEBSITE SETTINGS
 
                 const title = settings.title || "My Portfolio";
+
+                document.title = title;
 
                 document.getElementById("site-title").textContent = title;
                 document.getElementById("nav-site-title").textContent = title;
                 document.getElementById("footer-site-title").textContent = title;
                 document.getElementById("footer-copyright-title").textContent = title;
 
-                // Tagline
-                if (settings.tagline) {
-                    document.getElementById("footer-tagline").textContent =
-                        settings.tagline;
-                }
+                document.getElementById("footer-tagline").textContent =
+                    settings.tagline || "Designed and developed by me.";
 
-                // Settings Admin About - Only About Me section
-                if (settings.about) {
-                    document.getElementById("about-text").textContent =
-                        settings.about;
-                }
+                document.getElementById("about-text").textContent =
+                    settings.about || "Welcome to my portfolio.";
 
-                // Contact email
+                // PROFILE DATA
+
+                document.getElementById("profile-name").textContent =
+                    profile.name || "a BCA Student";
+
+                document.getElementById("hero-about").textContent =
+                    profile.about || "I am a BCA student interested in technology.";
+
+                document.getElementById("skills-text").textContent =
+                    profile.skills || "Skills will be updated soon.";
+
+                document.getElementById("education-text").textContent =
+                    profile.education || "Education details will be updated soon.";
+
+                // CONTACT EMAIL
+
                 const emailDisplay =
                     document.getElementById("contact-email-display");
 
-                if (settings.contactEmail) {
+                if (isValidEmail(settings.contactEmail)) {
+
                     emailDisplay.textContent =
                         "Email: " + settings.contactEmail;
+
                 } else {
+
                     emailDisplay.textContent = "";
+
                 }
+
+                // PROJECTS
+
+                loadPublicProjects(projects);
 
             } catch (error) {
 
-                console.error("Website settings error:", error);
+                console.error("Public data error:", error);
+
+                document.getElementById("public-projects").textContent =
+                    "Portfolio information is temporarily unavailable.";
+
+                document.getElementById("contact-status").textContent =
+                    "Please try again later.";
 
             }
 
@@ -287,53 +316,22 @@
 
 
         // --------------------------------
-        // LOAD PROFILE
+        // EMAIL VALIDATION
         // --------------------------------
 
-        async function loadPublicProfile() {
+        function isValidEmail(value) {
 
-            try {
-
-                const response = await fetch(API + "/profile");
-
-                if (!response.ok) {
-                    throw new Error("Profile loading failed");
-                }
-
-                const profile = await response.json();
-
-                if (profile.name) {
-                    document.getElementById("profile-name").textContent =
-                        profile.name;
-                }
-
-                // Profile Admin About - Only Hero introduction
-                if (profile.about) {
-                    document.getElementById("hero-about").textContent =
-                        profile.about;
-                }
-
-                if (profile.skills) {
-                    document.getElementById("skills-text").textContent =
-                        profile.skills;
-                }
-
-                if (profile.education) {
-                    document.getElementById("education-text").textContent =
-                        profile.education;
-                }
-
-            } catch (error) {
-
-                console.error("Profile error:", error);
-
+            if (typeof value !== "string") {
+                return false;
             }
+
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
         }
 
 
         // --------------------------------
-        // PROJECT URL VALIDATION
+        // SAFE URL VALIDATION
         // --------------------------------
 
         function safeUrl(value) {
@@ -347,14 +345,50 @@
                 const url = new URL(value);
 
                 if (
-                    url.protocol === "http:" ||
-                    url.protocol === "https:"
+                    url.protocol === "https:" ||
+                    url.protocol === "http:"
                 ) {
                     return url.href;
                 }
 
             } catch (error) {
+
                 return null;
+
+            }
+
+            return null;
+
+        }
+
+
+        // --------------------------------
+        // PROJECT IMAGE VALIDATION
+        // --------------------------------
+
+        function safeImageUrl(value) {
+
+            if (!value || typeof value !== "string") {
+                return null;
+            }
+
+            try {
+
+                const url = new URL(value, window.location.href);
+
+                if (
+                    url.protocol === "https:" ||
+                    url.protocol === "http:"
+                ) {
+
+                    return url.href;
+
+                }
+
+            } catch (error) {
+
+                return null;
+
             }
 
             return null;
@@ -369,9 +403,10 @@
         function createProjectElement(project) {
 
             const card = document.createElement("article");
+
             card.className = "public-project-card reveal";
 
-            const imageUrl = safeUrl(project.image);
+            const imageUrl = safeImageUrl(project.image);
 
             if (imageUrl) {
 
@@ -392,22 +427,30 @@
             }
 
             const content = document.createElement("div");
+
             content.className = "public-project-content";
 
             const title = document.createElement("h3");
-            title.textContent = project.title;
+
+            title.textContent = project.title || "Untitled Project";
 
             const description = document.createElement("p");
-            description.textContent = project.description;
+
+            description.textContent = project.description || "";
 
             const technologies = document.createElement("p");
+
             technologies.className = "project-technologies";
+
             technologies.textContent =
-                "Technologies: " + project.technologies;
+                project.technologies
+                    ? "Technologies: " + project.technologies
+                    : "";
 
             content.append(title, description, technologies);
 
             const links = document.createElement("div");
+
             links.className = "public-project-links";
 
             const github = safeUrl(project.githubUrl);
@@ -440,6 +483,7 @@
             }
 
             content.appendChild(links);
+
             card.appendChild(content);
 
             return card;
@@ -451,61 +495,39 @@
         // LOAD PROJECTS
         // --------------------------------
 
-        async function loadPublicProjects() {
+        function loadPublicProjects(projects) {
 
             const container =
                 document.getElementById("public-projects");
 
-            try {
+            container.replaceChildren();
 
-                const response = await fetch(API + "/projects");
+            if (!Array.isArray(projects) || projects.length === 0) {
 
-                if (!response.ok) {
-                    throw new Error("Projects loading failed");
-                }
+                const empty = document.createElement("p");
 
-                const projects = await response.json();
+                empty.className = "empty-projects";
 
-                if (!Array.isArray(projects)) {
-                    throw new Error("Invalid projects data");
-                }
+                empty.textContent =
+                    "Projects will be showcased here soon.";
 
-                container.replaceChildren();
+                container.appendChild(empty);
 
-                if (projects.length === 0) {
-
-                    const empty = document.createElement("p");
-
-                    empty.className = "empty-projects";
-                    empty.textContent =
-                        "Projects will be showcased here soon.";
-
-                    container.appendChild(empty);
-
-                    return;
-
-                }
-
-                projects.forEach(project => {
-
-                    const card = createProjectElement(project);
-
-                    container.appendChild(card);
-
-                });
-
-                observeRevealElements(
-                    container.querySelectorAll(".reveal")
-                );
-
-            } catch (error) {
-
-                console.error("Projects error:", error);
-
-                container.textContent =
-                    "Unable to load projects right now.";
+                return;
 
             }
+
+            projects.forEach(project => {
+
+                const card = createProjectElement(project);
+
+                container.appendChild(card);
+
+            });
+
+            observeRevealElements(
+                container.querySelectorAll(".reveal")
+            );
 
         }
 
@@ -515,67 +537,61 @@
         // --------------------------------
 
         document.getElementById("contact-form")
-            .addEventListener("submit", async function(event) {
+            .addEventListener("submit", function(event) {
 
                 event.preventDefault();
-
-                const submitButton =
-                    this.querySelector('button[type="submit"]');
 
                 const contactStatus =
                     document.getElementById("contact-status");
 
-                const formData = {
+                const email = publicSettings.contactEmail;
 
-                    name: document.getElementById("name").value.trim(),
-
-                    email: document.getElementById("email").value.trim(),
-
-                    message: document.getElementById("message").value.trim()
-
-                };
-
-                submitButton.disabled = true;
-                contactStatus.textContent = "Sending message...";
-
-                try {
-
-                    const response = await fetch(API + "/contact", {
-
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify(formData)
-
-                    });
-
-                    const result = await response.json();
-
-                    if (!response.ok) {
-                        throw new Error(
-                            result.message || "Message sending failed."
-                        );
-                    }
-
-                    contactStatus.textContent = result.message;
-
-                    this.reset();
-
-                } catch (error) {
+                if (!isValidEmail(email)) {
 
                     contactStatus.textContent =
-                        "Something went wrong. Please try again.";
+                        "Contact email is currently unavailable.";
 
-                    console.error(error);
-
-                } finally {
-
-                    submitButton.disabled = false;
+                    return;
 
                 }
+
+                const name =
+                    document.getElementById("name").value.trim();
+
+                const senderEmail =
+                    document.getElementById("email").value.trim();
+
+                const message =
+                    document.getElementById("message").value.trim();
+
+                if (!name || !senderEmail || !message) {
+
+                    contactStatus.textContent =
+                        "Please complete all fields.";
+
+                    return;
+
+                }
+
+                const subject = encodeURIComponent(
+                    "Portfolio Contact Message"
+                );
+
+                const body = encodeURIComponent(
+                    "Name: " + name +
+                    "\nEmail: " + senderEmail +
+                    "\n\nMessage:\n" + message
+                );
+
+                const mailtoLink =
+                    "mailto:" + email +
+                    "?subject=" + subject +
+                    "&body=" + body;
+
+                contactStatus.textContent =
+                    "Opening your email application. Please send the message there.";
+
+                window.location.href = mailtoLink;
 
             });
 
@@ -686,19 +702,15 @@
         // INITIALIZE WEBSITE
         // --------------------------------
 
-        loadWebsiteSettings();
-
-        loadPublicProfile();
-
-        loadPublicProjects();
-
-        typeEffect();
-
         observeRevealElements(
             document.querySelectorAll(
                 "main > section, .hero-content, .navbar, .footer"
             )
         );
+
+        typeEffect();
+
+        loadPublicData();
 
     </script>
 
