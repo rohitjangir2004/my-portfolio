@@ -1,30 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080808">
-
     <title>My Portfolio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body id="top">
 
-    <!-- HERO SECTION -->
     <header class="hero-content">
-
         <img src="profile.jpg" alt="My Profile Photo" width="200">
 
         <div class="hero-text">
-
             <h1 id="site-title">Welcome to My Portfolio</h1>
-
-            <h2>
-                Hello, I'm
-                <span id="profile-name">a BCA Student</span>
-            </h2>
+            <h2>Hello, I'm <span id="profile-name">a BCA Student</span></h2>
 
             <h3 class="typing-line">
                 <span id="typing-text"></span><span class="typing-cursor">|</span>
@@ -33,13 +24,10 @@
             <p id="hero-about">
                 I am a BCA student passionate about technology and web development.
             </p>
-
         </div>
     </header>
 
-    <!-- NAVIGATION -->
     <nav class="navbar">
-
         <a href="#top" class="logo" id="nav-site-title">MyPortfolio</a>
 
         <div class="nav-links">
@@ -49,48 +37,27 @@
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
         </div>
-
     </nav>
 
     <main>
 
-        <!-- ABOUT -->
         <section class="content-section" id="about-section">
-
             <h2 id="about">About Me</h2>
-
-            <p id="about-text">
-                Hello! I am a BCA student interested in technology,
-                programming and web development.
-            </p>
-
+            <p id="about-text">Loading...</p>
         </section>
 
-        <!-- SKILLS -->
         <section class="content-section">
-
             <h2 id="skills">My Skills</h2>
-
-            <p id="skills-text">
-                SQL, HTML, CSS and JavaScript (Learning)
-            </p>
-
+            <p id="skills-text">Loading...</p>
         </section>
 
-        <!-- EDUCATION -->
         <section class="content-section">
-
             <h2>Education</h2>
-
-            <p id="education-text">BCA Student</p>
-
+            <p id="education-text">Loading...</p>
         </section>
 
-        <!-- CERTIFICATIONS -->
         <section class="content-section">
-
             <h2>My Certifications</h2>
-
             <ul>
                 <li>Full Stack Web Development</li>
                 <li>Software Development Foundations</li>
@@ -98,141 +65,118 @@
                 <li>Information Technology Foundations</li>
                 <li>Web Services Fundamentals</li>
             </ul>
-
         </section>
 
-        <!-- PROJECTS -->
         <section class="content-section projects-section">
-
             <h2 id="projects">My Projects</h2>
-
             <p class="section-description">
                 Explore some of my development projects.
             </p>
 
             <div id="public-projects" class="public-projects">
-                <p id="projects-loading">Loading projects...</p>
+                <p>Loading projects...</p>
             </div>
-
         </section>
 
-        <!-- SOCIAL LINKS -->
         <section class="content-section">
-
             <h2>My Links</h2>
 
             <div class="social-links">
-
                 <a href="https://github.com/rohitjangir2004"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    GitHub
-                </a>
+                   target="_blank" rel="noopener noreferrer">GitHub</a>
 
                 <a href="https://www.linkedin.com/in/rohit-kumar-jangir-383549395/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    LinkedIn
-                </a>
-
+                   target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
-
         </section>
 
-        <!-- CONTACT -->
         <section class="content-section">
-
             <h2 id="contact">Contact Me</h2>
-
             <p id="contact-email-display"></p>
 
             <form id="contact-form">
-
-                <label for="name">Your Name:</label>
-                <br>
-
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your name"
-                    maxlength="100"
-                    required
-                >
+                <label for="name">Your Name:</label><br>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your name" maxlength="100" required>
 
                 <br><br>
 
-                <label for="email">Your Email:</label>
-                <br>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    maxlength="254"
-                    required
-                >
+                <label for="email">Your Email:</label><br>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email" maxlength="254" required>
 
                 <br><br>
 
-                <label for="message">Your Message:</label>
-                <br>
-
-                <textarea
-                    id="message"
-                    name="message"
-                    placeholder="Write your message"
-                    maxlength="5000"
-                    required
-                ></textarea>
+                <label for="message">Your Message:</label><br>
+                <textarea id="message" name="message"
+                          placeholder="Write your message" maxlength="5000" required></textarea>
 
                 <br><br>
-
                 <button type="submit">Send Message</button>
-
             </form>
 
             <p id="contact-status" role="status" aria-live="polite"></p>
-
         </section>
 
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
-
         <h3 id="footer-site-title">My Portfolio</h3>
-
         <p id="footer-tagline">Designed and developed by me.</p>
-
         <a href="#top">Back to Top ↑</a>
 
         <p class="copyright">
             © 2026 <span id="footer-copyright-title">My Portfolio</span>.
             All Rights Reserved.
         </p>
-
     </footer>
 
     <script>
-
-        // --------------------------------
-        // PUBLIC DATA
-        // --------------------------------
-
         let publicSettings = {};
 
-        async function loadPublicData() {
+        const getElement = (id) => document.getElementById(id);
+
+        function isValidEmail(value) {
+            return typeof value === "string" &&
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+        }
+
+        function safeUrl(value) {
+            if (!value || typeof value !== "string") return null;
 
             try {
+                const url = new URL(value);
 
-                const response = await fetch("./public-data.json", {
+                return ["https:", "http:"].includes(url.protocol)
+                    ? url.href
+                    : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function safeImageUrl(value) {
+            if (!value || typeof value !== "string") return null;
+
+            try {
+                const url = new URL(value, window.location.href);
+
+                return ["https:", "http:"].includes(url.protocol)
+                    ? url.href
+                    : null;
+            } catch {
+                return null;
+            }
+        }
+
+        async function loadPublicData() {
+            try {
+                const response = await fetch("./public-data.json?t=" + Date.now(), {
                     cache: "no-store"
                 });
 
                 if (!response.ok) {
-                    throw new Error("Public data could not be loaded.");
+                    throw new Error("HTTP " + response.status);
                 }
 
                 const data = await response.json();
@@ -250,358 +194,185 @@
                 publicSettings = settings;
 
                 // WEBSITE SETTINGS
-
                 const title = settings.title || "My Portfolio";
 
                 document.title = title;
+                getElement("site-title").textContent = title;
+                getElement("nav-site-title").textContent = title;
+                getElement("footer-site-title").textContent = title;
+                getElement("footer-copyright-title").textContent = title;
 
-                document.getElementById("site-title").textContent = title;
-                document.getElementById("nav-site-title").textContent = title;
-                document.getElementById("footer-site-title").textContent = title;
-                document.getElementById("footer-copyright-title").textContent = title;
-
-                document.getElementById("footer-tagline").textContent =
+                getElement("footer-tagline").textContent =
                     settings.tagline || "Designed and developed by me.";
 
-                document.getElementById("about-text").textContent =
-                    settings.about || "Welcome to my portfolio.";
+                // HERO SECTION: WEBSITE SETTINGS ABOUT
+                getElement("hero-about").textContent =
+                    settings.about || "I am a BCA student interested in technology.";
+
+                // ABOUT ME SECTION: MY PROFILE ABOUT
+                getElement("about-text").textContent =
+                    profile.about || "Welcome to my portfolio.";
 
                 // PROFILE DATA
-
-                document.getElementById("profile-name").textContent =
+                getElement("profile-name").textContent =
                     profile.name || "a BCA Student";
 
-                document.getElementById("hero-about").textContent =
-                    profile.about || "I am a BCA student interested in technology.";
-
-                document.getElementById("skills-text").textContent =
+                getElement("skills-text").textContent =
                     profile.skills || "Skills will be updated soon.";
 
-                document.getElementById("education-text").textContent =
+                getElement("education-text").textContent =
                     profile.education || "Education details will be updated soon.";
 
-                // CONTACT EMAIL
+                // CONTACT
+                const emailDisplay = getElement("contact-email-display");
 
-                const emailDisplay =
-                    document.getElementById("contact-email-display");
-
-                if (isValidEmail(settings.contactEmail)) {
-
-                    emailDisplay.textContent =
-                        "Email: " + settings.contactEmail;
-
-                } else {
-
-                    emailDisplay.textContent = "";
-
-                }
+                emailDisplay.textContent = isValidEmail(settings.contactEmail)
+                    ? "Email: " + settings.contactEmail
+                    : "";
 
                 // PROJECTS
-
                 loadPublicProjects(projects);
 
             } catch (error) {
-
                 console.error("Public data error:", error);
 
-                document.getElementById("public-projects").textContent =
+                getElement("public-projects").textContent =
                     "Portfolio information is temporarily unavailable.";
 
-                document.getElementById("contact-status").textContent =
+                getElement("hero-about").textContent =
+                    "Portfolio information is temporarily unavailable.";
+
+                getElement("about-text").textContent =
+                    "Portfolio information is temporarily unavailable.";
+
+                getElement("contact-status").textContent =
                     "Please try again later.";
-
             }
-
         }
-
-
-        // --------------------------------
-        // EMAIL VALIDATION
-        // --------------------------------
-
-        function isValidEmail(value) {
-
-            if (typeof value !== "string") {
-                return false;
-            }
-
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-
-        }
-
-
-        // --------------------------------
-        // SAFE URL VALIDATION
-        // --------------------------------
-
-        function safeUrl(value) {
-
-            if (!value || typeof value !== "string") {
-                return null;
-            }
-
-            try {
-
-                const url = new URL(value);
-
-                if (
-                    url.protocol === "https:" ||
-                    url.protocol === "http:"
-                ) {
-                    return url.href;
-                }
-
-            } catch (error) {
-
-                return null;
-
-            }
-
-            return null;
-
-        }
-
-
-        // --------------------------------
-        // PROJECT IMAGE VALIDATION
-        // --------------------------------
-
-        function safeImageUrl(value) {
-
-            if (!value || typeof value !== "string") {
-                return null;
-            }
-
-            try {
-
-                const url = new URL(value, window.location.href);
-
-                if (
-                    url.protocol === "https:" ||
-                    url.protocol === "http:"
-                ) {
-
-                    return url.href;
-
-                }
-
-            } catch (error) {
-
-                return null;
-
-            }
-
-            return null;
-
-        }
-
-
-        // --------------------------------
-        // CREATE PROJECT CARD
-        // --------------------------------
 
         function createProjectElement(project) {
-
             const card = document.createElement("article");
-
             card.className = "public-project-card reveal";
 
             const imageUrl = safeImageUrl(project.image);
 
             if (imageUrl) {
-
                 const image = document.createElement("img");
-
                 image.src = imageUrl;
                 image.alt = project.title || "Project image";
                 image.className = "public-project-image";
                 image.loading = "lazy";
                 image.referrerPolicy = "no-referrer";
 
-                image.addEventListener("error", () => {
-                    image.remove();
-                });
-
+                image.addEventListener("error", () => image.remove());
                 card.appendChild(image);
-
             }
 
             const content = document.createElement("div");
-
             content.className = "public-project-content";
 
             const title = document.createElement("h3");
-
             title.textContent = project.title || "Untitled Project";
 
             const description = document.createElement("p");
-
             description.textContent = project.description || "";
 
             const technologies = document.createElement("p");
-
             technologies.className = "project-technologies";
-
-            technologies.textContent =
-                project.technologies
-                    ? "Technologies: " + project.technologies
-                    : "";
+            technologies.textContent = project.technologies
+                ? "Technologies: " + project.technologies
+                : "";
 
             content.append(title, description, technologies);
 
             const links = document.createElement("div");
-
             links.className = "public-project-links";
 
             const github = safeUrl(project.githubUrl);
             const demo = safeUrl(project.liveDemoUrl);
 
             if (github) {
-
                 const link = document.createElement("a");
-
                 link.href = github;
                 link.textContent = "GitHub ↗";
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
-
                 links.appendChild(link);
-
             }
 
             if (demo) {
-
                 const link = document.createElement("a");
-
                 link.href = demo;
                 link.textContent = "Live Demo ↗";
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
-
                 links.appendChild(link);
-
             }
 
             content.appendChild(links);
-
             card.appendChild(content);
 
             return card;
-
         }
 
-
-        // --------------------------------
-        // LOAD PROJECTS
-        // --------------------------------
-
         function loadPublicProjects(projects) {
-
-            const container =
-                document.getElementById("public-projects");
-
+            const container = getElement("public-projects");
             container.replaceChildren();
 
-            if (!Array.isArray(projects) || projects.length === 0) {
-
+            if (!projects.length) {
                 const empty = document.createElement("p");
-
                 empty.className = "empty-projects";
-
-                empty.textContent =
-                    "Projects will be showcased here soon.";
-
+                empty.textContent = "Projects will be showcased here soon.";
                 container.appendChild(empty);
-
                 return;
-
             }
 
             projects.forEach(project => {
-
-                const card = createProjectElement(project);
-
-                container.appendChild(card);
-
+                container.appendChild(createProjectElement(project));
             });
 
-            observeRevealElements(
-                container.querySelectorAll(".reveal")
-            );
-
+            observeRevealElements(container.querySelectorAll(".reveal"));
         }
 
-
-        // --------------------------------
         // CONTACT FORM
-        // --------------------------------
+        getElement("contact-form").addEventListener("submit", function(event) {
+            event.preventDefault();
 
-        document.getElementById("contact-form")
-            .addEventListener("submit", function(event) {
+            const contactStatus = getElement("contact-status");
+            const email = publicSettings.contactEmail;
 
-                event.preventDefault();
-
-                const contactStatus =
-                    document.getElementById("contact-status");
-
-                const email = publicSettings.contactEmail;
-
-                if (!isValidEmail(email)) {
-
-                    contactStatus.textContent =
-                        "Contact email is currently unavailable.";
-
-                    return;
-
-                }
-
-                const name =
-                    document.getElementById("name").value.trim();
-
-                const senderEmail =
-                    document.getElementById("email").value.trim();
-
-                const message =
-                    document.getElementById("message").value.trim();
-
-                if (!name || !senderEmail || !message) {
-
-                    contactStatus.textContent =
-                        "Please complete all fields.";
-
-                    return;
-
-                }
-
-                const subject = encodeURIComponent(
-                    "Portfolio Contact Message"
-                );
-
-                const body = encodeURIComponent(
-                    "Name: " + name +
-                    "\nEmail: " + senderEmail +
-                    "\n\nMessage:\n" + message
-                );
-
-                const mailtoLink =
-                    "mailto:" + email +
-                    "?subject=" + subject +
-                    "&body=" + body;
-
+            if (!isValidEmail(email)) {
                 contactStatus.textContent =
-                    "Opening your email application. Please send the message there.";
+                    "Contact email is currently unavailable.";
+                return;
+            }
 
-                window.location.href = mailtoLink;
+            const name = getElement("name").value.trim();
+            const senderEmail = getElement("email").value.trim();
+            const message = getElement("message").value.trim();
 
-            });
+            if (!name || !senderEmail || !message) {
+                contactStatus.textContent = "Please complete all fields.";
+                return;
+            }
 
+            const subject = encodeURIComponent("Portfolio Contact Message");
 
-        // --------------------------------
+            const body = encodeURIComponent(
+                "Name: " + name +
+                "\nEmail: " + senderEmail +
+                "\n\nMessage:\n" + message
+            );
+
+            contactStatus.textContent =
+                "Opening your email application. Please send the message there.";
+
+            window.location.href =
+                "mailto:" + email + "?subject=" + subject + "&body=" + body;
+        });
+
         // TYPING EFFECT
-        // --------------------------------
-
-        const typingText =
-            document.getElementById("typing-text");
+        const typingText = getElement("typing-text");
 
         const words = [
             "BCA Student",
@@ -614,94 +385,52 @@
         let isDeleting = false;
 
         function typeEffect() {
-
             const currentWord = words[wordIndex];
 
-            if (isDeleting) {
-                charIndex--;
-            } else {
-                charIndex++;
-            }
-
-            typingText.textContent =
-                currentWord.substring(0, charIndex);
+            charIndex += isDeleting ? -1 : 1;
+            typingText.textContent = currentWord.substring(0, charIndex);
 
             let speed = isDeleting ? 45 : 90;
 
             if (!isDeleting && charIndex === currentWord.length) {
-
                 speed = 1500;
                 isDeleting = true;
-
             } else if (isDeleting && charIndex === 0) {
-
                 isDeleting = false;
-
                 wordIndex = (wordIndex + 1) % words.length;
-
                 speed = 400;
-
             }
 
             setTimeout(typeEffect, speed);
-
         }
 
-
-        // --------------------------------
         // SCROLL REVEAL
-        // --------------------------------
-
         let revealObserver = null;
 
         function observeRevealElements(elements) {
-
             if (
                 !("IntersectionObserver" in window) ||
                 window.matchMedia("(prefers-reduced-motion: reduce)").matches
             ) {
-
-                elements.forEach(element => {
-                    element.classList.add("active");
-                });
-
+                elements.forEach(element => element.classList.add("active"));
                 return;
-
             }
 
             if (!revealObserver) {
-
-                revealObserver = new IntersectionObserver((entries) => {
-
+                revealObserver = new IntersectionObserver(entries => {
                     entries.forEach(entry => {
-
                         if (entry.isIntersecting) {
-
                             entry.target.classList.add("active");
-
                             revealObserver.unobserve(entry.target);
-
                         }
-
                     });
-
-                }, {
-                    threshold: 0.12
-                });
-
+                }, { threshold: 0.12 });
             }
 
-            elements.forEach(element => {
-                revealObserver.observe(element);
-            });
-
+            elements.forEach(element => revealObserver.observe(element));
         }
 
-
-        // --------------------------------
-        // INITIALIZE WEBSITE
-        // --------------------------------
-
+        // INITIALIZE
         observeRevealElements(
             document.querySelectorAll(
                 "main > section, .hero-content, .navbar, .footer"
@@ -709,9 +438,7 @@
         );
 
         typeEffect();
-
         loadPublicData();
-
     </script>
 
 </body>
