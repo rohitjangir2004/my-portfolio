@@ -1,0 +1,24 @@
+{
+  "settings": {
+    "title": "MY PORTFOLIO",
+    "tagline": "Personal Portfolio",
+    "about": "under processing",
+    "contactEmail": "rohitjangir8285@gmail.com"
+  },
+  "profile": {
+    "name": "ROHIT KUMAR JANGIR",
+    "about": "I AM BCA STUDENT",
+    "skills": "HTML, CSS, SQL, MS WORD",
+    "education": "AMITY UNIVERSITY HARYANA"
+  },
+  "projects": [
+    {
+      "title": "My Portfolio Website",
+      "description": "A personal portfolio website built using HTML, CSS and JavaScript.",
+      "technologies": "HTML, CSS, JavaScript, JSON",
+      "image": "",
+      "githubUrl": "",
+      "liveDemoUrl": "http://127.0.0.1:5500/index.html"
+    }
+  ]
+}
