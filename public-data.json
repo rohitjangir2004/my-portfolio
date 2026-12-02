@@ -3,7 +3,7 @@
     "title": "MY PORTFOLIO",
     "tagline": "Aspiring Software Developer | BCA Student | Building Ideas Through Code",
     "about": "Welcome to my digital space! I am an aspiring software developer and BCA student passionate about technology, programming, and creating innovative digital experiences. This portfolio showcases my learning journey, technical skills, and projects as I continue to explore the world of software development. I believe in continuous learning, solving problems, and turning ideas into reality through code.",
-    "contactEmail": "rohitjangir8285@gmail.com"
+    "contactEmail": ""
   },
   "profile": {
     "name": "ROHIT KUMAR JANGIR",
@@ -14,11 +14,11 @@
   "projects": [
     {
       "title": "My Portfolio Website",
-      "description": "A personal portfolio website built using HTML, CSS and JavaScript.",
-      "technologies": "HTML, CSS, JavaScript, JSON",
+      "description": "Problem: I needed one place to showcase my skills, certifications and projects, and let visitors contact me. My contribution: I built the site with HTML, CSS and JavaScript, managed content through a private admin dashboard (Node.js, Express, secure login) and connected the contact form with Web3Forms, using AI tools to guide my learning. Challenge solved: the admin page briefly showed content before login was verified, so I hid it until the session was confirmed.",
+      "technologies": "HTML, CSS, JavaScript, Node.js, Express, JSON, Web3Forms",
       "image": "",
-      "githubUrl": "",
-      "liveDemoUrl": "http://127.0.0.1:5500/index.html"
+      "githubUrl": "https://github.com/rohitjangir2004/my-portfolio",
+      "liveDemoUrl": "https://rohitjangir2004.github.io/my-portfolio/"
     }
   ]
 }
