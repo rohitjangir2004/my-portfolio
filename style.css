@@ -658,3 +658,86 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .content-section, .hero-content, .footer, .public-project-card.reveal { opacity: 1; transform: none; }
 }
+/* ---------- FX LAYER ---------- */
+#fx-rain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.55;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, transparent 26%, transparent 74%, #000 100%);
+    mask-image: linear-gradient(90deg, #000 0, transparent 26%, transparent 74%, #000 100%);
+}
+
+#fx-smoke {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    pointer-events: none;
+}
+
+.fx-vehicle {
+    position: fixed;
+    left: 0;
+    bottom: 6px;
+    z-index: 56;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    will-change: transform;
+    filter: drop-shadow(0 0 10px rgba(255, 61, 46, 0.7));
+}
+
+.fx-panel {
+    display: none;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 190px;
+    z-index: 2;
+    pointer-events: none;
+    padding: 10px 12px;
+    font: 11px/1.7 monospace;
+    color: #7ef9ff;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.12);
+}
+
+.fx-terminal { left: 20px; }
+.fx-gauge { right: 20px; }
+
+.fx-head {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #d7ff3a;
+    letter-spacing: 1px;
+}
+
+.fx-bars { display: flex; align-items: flex-end; gap: 4px; height: 140px; }
+
+.fx-bars i {
+    flex: 1;
+    height: 100%;
+    background: linear-gradient(0deg, #00e5ff, #d7ff3a 60%, #ff3d2e);
+    transform-origin: bottom;
+    animation: fxRev var(--s) ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes fxRev { from { transform: scaleY(0.15); } to { transform: scaleY(1); } }
+
+@media (min-width: 1640px) {
+    .fx-panel { display: block; }
+}
+
+/* glitch on name hover */
+.hero-text h1:hover { animation: fxGlitch 0.4s steps(2) 2; }
+
+@keyframes fxGlitch {
+    0%   { transform: translate(0); }
+    25%  { transform: translate(-3px, 1px); text-shadow: 3px 0 #00e5ff, -3px 0 #ff3d2e; }
+    50%  { transform: translate(3px, -1px); text-shadow: -3px 0 #00e5ff, 3px 0 #ff3d2e; }
+    100% { transform: translate(0); text-shadow: none; }
+}
