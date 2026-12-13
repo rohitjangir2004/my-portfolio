@@ -16,17 +16,11 @@
         ? document.currentScript.src
         : window.location.href;
 
-    const VEHICLE_ASSETS = {
-        bike: new URL(
-            "assets/vehicles/ninja-h2r.png",
-            scriptURL
-        ).href,
+   const VEHICLE_ASSETS = {
+    bike: new URL("ninja-h2r.png", scriptURL).href,
+    car: new URL("amg-gt3.png", scriptURL).href
+};    
 
-        car: new URL(
-            "assets/vehicles/amg-gt3.png",
-            scriptURL
-        ).href
-    };
 
     const VEHICLES = {
         bike: {
