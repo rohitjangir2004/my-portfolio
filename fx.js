@@ -2,15 +2,30 @@
 (() => {
     "use strict";
 
+    // ==========================================
+    // PORTFOLIO VEHICLE FX
+    // Kawasaki Ninja H2R + Mercedes-AMG GT3
+    // ==========================================
+
     const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (reduceMotion) return;
+    // Resolve images relative to fx.js itself.
+    const scriptURL = document.currentScript
+        ? document.currentScript.src
+        : window.location.href;
 
     const VEHICLE_ASSETS = {
-        bike: "assets/vehicles/ninja-h2r.png",
-        car: "assets/vehicles/amg-gt3.png"
+        bike: new URL(
+            "assets/vehicles/ninja-h2r.png",
+            scriptURL
+        ).href,
+
+        car: new URL(
+            "assets/vehicles/amg-gt3.png",
+            scriptURL
+        ).href
     };
 
     const VEHICLES = {
@@ -18,36 +33,41 @@
             name: "KAWASAKI NINJA H2R",
             asset: VEHICLE_ASSETS.bike,
             width: window.innerWidth < 760 ? 190 : 280,
-            heightRatio: 0.58,
-            smokeColor: "rgba(210,220,230,.30)"
+            smokeColor: "rgba(210,220,230,.35)"
         },
+
         car: {
             name: "MERCEDES-AMG GT3",
             asset: VEHICLE_ASSETS.car,
             width: window.innerWidth < 760 ? 230 : 360,
-            heightRatio: 0.48,
-            smokeColor: "rgba(190,200,210,.38)"
+            smokeColor: "rgba(190,200,210,.42)"
         }
     };
 
     let currentVehicle = "bike";
     let phase = "wait";
     let phaseStarted = performance.now();
-    let lastFrame = 0;
+
     let animationFrame = null;
-    let smokeParticles = [];
-    let rainDrops = [];
+    let running = true;
+
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let vehicleImage = null;
+
     let vehicleElement = null;
+    let vehicleImage = null;
+
     let rainCanvas = null;
     let smokeCanvas = null;
+
     let rainContext = null;
     let smokeContext = null;
-    let rainEnabled = true;
-    let smokeEnabled = true;
-    let running = true;
+
+    let rainEnabled = !reduceMotion;
+    let smokeEnabled = !reduceMotion;
+
+    let rainDrops = [];
+    let smokeParticles = [];
 
     const random = (min, max) =>
         Math.random() * (max - min) + min;
@@ -55,7 +75,11 @@
     const clamp = (value, min, max) =>
         Math.max(min, Math.min(max, value));
 
-    const createCanvas = (id, zIndex) => {
+    // ==========================================
+    // CANVAS SETUP
+    // ==========================================
+
+    function createCanvas(id, zIndex) {
         let canvas = document.getElementById(id);
 
         if (!canvas) {
@@ -74,7 +98,7 @@
         });
 
         return canvas;
-    };
+    }
 
     function setupCanvases() {
         rainCanvas = createCanvas("fx-rain", 5);
@@ -90,18 +114,28 @@
         width = window.innerWidth;
         height = window.innerHeight;
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
 
         [rainCanvas, smokeCanvas].forEach(canvas => {
             canvas.width = width * dpr;
             canvas.height = height * dpr;
 
             const ctx = canvas.getContext("2d");
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            ctx.setTransform(
+                dpr, 0, 0, dpr, 0, 0
+            );
         });
 
         createRain();
     }
+
+    // ==========================================
+    // RAIN EFFECT
+    // ==========================================
 
     function createRain() {
         rainDrops = [];
@@ -120,17 +154,22 @@
     }
 
     function drawRain() {
-        if (!rainEnabled || !rainContext) return;
+        if (!rainContext) return;
 
         rainContext.clearRect(0, 0, width, height);
+
+        if (!rainEnabled) return;
+
         rainContext.lineWidth = 1;
 
         rainDrops.forEach(drop => {
             rainContext.beginPath();
+
             rainContext.strokeStyle =
                 `rgba(180,200,220,${drop.opacity})`;
 
             rainContext.moveTo(drop.x, drop.y);
+
             rainContext.lineTo(
                 drop.x - 3,
                 drop.y + drop.length
@@ -148,7 +187,13 @@
         });
     }
 
+    // ==========================================
+    // SMOKE EFFECT
+    // ==========================================
+
     function addSmoke(x, y, amount = 2) {
+        if (!smokeEnabled) return;
+
         for (let i = 0; i < amount; i++) {
             smokeParticles.push({
                 x: x + random(-12, 12),
@@ -184,12 +229,14 @@
         smokeParticles.forEach(particle => {
             particle.x += particle.speedX;
             particle.y += particle.speedY;
+
             particle.radius += 0.12;
             particle.life -= particle.decay;
 
             smokeContext.beginPath();
+
             smokeContext.fillStyle =
-                `rgba(185,195,205,${particle.life * 0.18})`;
+                `rgba(185,195,205,${Math.max(0, particle.life) * 0.18})`;
 
             smokeContext.shadowBlur = 18;
             smokeContext.shadowColor = cfg.smokeColor;
@@ -212,8 +259,24 @@
         );
     }
 
+    // ==========================================
+    // VEHICLE ELEMENT
+    // ==========================================
+
     function createVehicleElement() {
+        if (document.getElementById("fx-vehicle")) {
+            vehicleElement =
+                document.getElementById("fx-vehicle");
+
+            vehicleImage =
+                vehicleElement.querySelector("img");
+
+            return;
+        }
+
         vehicleElement = document.createElement("div");
+
+        vehicleElement.id = "fx-vehicle";
         vehicleElement.className = "fx-vehicle";
 
         Object.assign(vehicleElement.style, {
@@ -225,13 +288,14 @@
             zIndex: "8",
             pointerEvents: "none",
             opacity: "0",
-            transform: "translateX(-120%)",
+            transform: "translate3d(-120%, 0, 0)",
             willChange: "transform, opacity",
             filter: "drop-shadow(0 15px 20px rgba(0,0,0,.5))"
         });
 
         vehicleImage = document.createElement("img");
-        vehicleImage.alt = "Animated vehicle";
+
+        vehicleImage.alt = "Portfolio vehicle";
         vehicleImage.draggable = false;
 
         Object.assign(vehicleImage.style, {
@@ -247,23 +311,44 @@
         loadVehicle(currentVehicle);
     }
 
+    // ==========================================
+    // LOAD VEHICLE IMAGE
+    // ==========================================
+
     function loadVehicle(type) {
+        if (!VEHICLES[type]) return;
+
         currentVehicle = type;
 
         const cfg = VEHICLES[type];
 
+        vehicleElement.style.width =
+            `${cfg.width}px`;
+
+        vehicleElement.style.opacity = "0";
+
         vehicleImage.onload = () => {
             if (currentVehicle !== type) return;
 
-            vehicleElement.style.width =
-                `${cfg.width}px`;
+            console.log(
+                "Vehicle image loaded:",
+                cfg.name,
+                vehicleImage.naturalWidth,
+                "x",
+                vehicleImage.naturalHeight
+            );
 
             vehicleElement.style.opacity = "1";
+
+            if (reduceMotion) {
+                vehicleElement.style.transform =
+                    "translate3d(0, 0, 0)";
+            }
         };
 
         vehicleImage.onerror = () => {
             console.error(
-                "Vehicle image could not load:",
+                "VEHICLE IMAGE FAILED:",
                 cfg.asset
             );
 
@@ -273,6 +358,10 @@
         vehicleImage.src = cfg.asset;
         vehicleImage.alt = cfg.name;
     }
+
+    // ==========================================
+    // ANIMATION PHASES
+    // ==========================================
 
     function setPhase(nextPhase) {
         phase = nextPhase;
@@ -284,23 +373,33 @@
     }
 
     function updateVehicle(now) {
-        if (!vehicleElement) return;
+        if (!vehicleElement || reduceMotion) return;
 
         const cfg = VEHICLES[currentVehicle];
+
         const time = elapsed(now);
 
         const vehicleWidth = cfg.width;
+
+        // Use actual image ratio when available.
+        const imageRatio =
+            vehicleImage && vehicleImage.naturalWidth
+                ? vehicleImage.naturalHeight /
+                  vehicleImage.naturalWidth
+                : 0.55;
+
         const vehicleHeight =
-            vehicleWidth * cfg.heightRatio;
+            vehicleWidth * imageRatio;
 
         const ground = height * 0.82;
+
         const startX = -vehicleWidth - 50;
         const endX = width + 50;
 
         let x = startX;
         let y = ground - vehicleHeight;
+
         let rotation = 0;
-        let scale = 1;
         let opacity = 1;
 
         if (phase === "wait") {
@@ -313,10 +412,17 @@
         }
 
         else if (phase === "enter") {
-            const progress = clamp(time / 2300, 0, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
+            const progress = clamp(
+                time / 2300,
+                0,
+                1
+            );
 
-            x = startX + (width * 0.55 - startX) * eased;
+            const eased =
+                1 - Math.pow(1 - progress, 3);
+
+            x = startX +
+                (width * 0.55 - startX) * eased;
 
             if (progress >= 1) {
                 setPhase("burn");
@@ -327,18 +433,34 @@
             x = width * 0.55;
 
             if (currentVehicle === "car") {
+                // Simulated cinematic drift motion.
                 rotation = Math.sin(time * 0.018) * 2.5;
+
                 x += Math.sin(time * 0.012) * 7;
 
                 if (Math.random() > 0.35) {
-                    addSmoke(x + vehicleWidth * 0.2, ground - 8, 2);
+                    addSmoke(
+                        x + vehicleWidth * 0.20,
+                        ground - 8,
+                        2
+                    );
                 }
-            } else {
+            }
+
+            else {
+                // Simulated bike acceleration motion.
                 x += Math.sin(time * 0.01) * 3;
-                y -= Math.abs(Math.sin(time * 0.012)) * 4;
+
+                y -= Math.abs(
+                    Math.sin(time * 0.012)
+                ) * 4;
 
                 if (Math.random() > 0.7) {
-                    addSmoke(x + vehicleWidth * 0.2, ground - 5, 1);
+                    addSmoke(
+                        x + vehicleWidth * 0.20,
+                        ground - 5,
+                        1
+                    );
                 }
             }
 
@@ -348,7 +470,11 @@
         }
 
         else if (phase === "exit") {
-            const progress = clamp(time / 1800, 0, 1);
+            const progress = clamp(
+                time / 1800,
+                0,
+                1
+            );
 
             x = width * 0.55 +
                 (endX - width * 0.55) * progress;
@@ -356,26 +482,35 @@
             opacity = 1 - progress;
 
             if (progress >= 1) {
-                const next = currentVehicle === "bike"
-                    ? "car"
-                    : "bike";
+                const next =
+                    currentVehicle === "bike"
+                        ? "car"
+                        : "bike";
+
+                smokeParticles = [];
 
                 loadVehicle(next);
-                smokeParticles = [];
+
                 setPhase("wait");
             }
         }
 
-        vehicleElement.style.opacity = String(opacity);
+        vehicleElement.style.opacity =
+            String(opacity);
 
         vehicleElement.style.transform =
-            `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg) scale(${scale})`;
+            `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`;
     }
+
+    // ==========================================
+    // SYSTEM PANEL
+    // ==========================================
 
     function createPanel() {
         if (document.getElementById("fx-panel")) return;
 
         const panel = document.createElement("div");
+
         panel.id = "fx-panel";
         panel.className = "fx-panel";
 
@@ -399,10 +534,13 @@
             <div style="opacity:.55;margin-bottom:6px">
                 SYSTEM / VEHICLE FX
             </div>
+
             <div id="fx-vehicle-name">
                 KAWASAKI NINJA H2R
             </div>
-            <div id="fx-status" style="margin-top:6px;color:#aaa">
+
+            <div id="fx-status"
+                 style="margin-top:6px;color:#aaa">
                 SYSTEM READY
             </div>
         `;
@@ -415,22 +553,32 @@
             "fx-vehicle-name"
         );
 
-        const status = document.getElementById("fx-status");
+        const status = document.getElementById(
+            "fx-status"
+        );
 
         if (name) {
-            name.textContent = VEHICLES[currentVehicle].name;
+            name.textContent =
+                VEHICLES[currentVehicle].name;
         }
 
         if (status) {
             status.textContent =
-                phase.toUpperCase().replace("-", " ");
+                reduceMotion
+                    ? "STATIC DISPLAY"
+                    : phase.toUpperCase();
         }
     }
+
+    // ==========================================
+    // RPM GAUGE
+    // ==========================================
 
     function createGauge() {
         if (document.getElementById("fx-gauge")) return;
 
         const gauge = document.createElement("div");
+
         gauge.id = "fx-gauge";
         gauge.className = "fx-gauge";
 
@@ -448,8 +596,12 @@
         });
 
         gauge.innerHTML = `
-            <div style="opacity:.6">ENGINE STATUS</div>
-            <div id="fx-rpm" style="font-size:22px;margin-top:4px">
+            <div style="opacity:.6">
+                ENGINE STATUS
+            </div>
+
+            <div id="fx-rpm"
+                 style="font-size:22px;margin-top:4px">
                 0000 RPM
             </div>
         `;
@@ -458,77 +610,92 @@
     }
 
     function updateGauge(now) {
-        const rpmElement = document.getElementById("fx-rpm");
+        const rpmElement =
+            document.getElementById("fx-rpm");
 
         if (!rpmElement) return;
 
         let rpm = 900;
 
         if (phase === "enter") {
-            rpm = 2500 + Math.sin(now * 0.01) * 400;
+            rpm = 2500 +
+                Math.sin(now * 0.01) * 400;
         }
 
         if (phase === "burn") {
-            rpm = 6500 + Math.sin(now * 0.025) * 900;
+            rpm = 6500 +
+                Math.sin(now * 0.025) * 900;
         }
 
         if (phase === "exit") {
-            rpm = 5000 - Math.sin(now * 0.01) * 500;
+            rpm = 5000 -
+                Math.sin(now * 0.01) * 500;
         }
 
         rpmElement.textContent =
-            `${Math.round(rpm).toString().padStart(4, "0")} RPM`;
+            `${Math.round(rpm)
+                .toString()
+                .padStart(4, "0")} RPM`;
     }
+
+    // ==========================================
+    // MAIN ANIMATION LOOP
+    // ==========================================
 
     function animate(now) {
-        if (!running) return;
-
-        const delta = now - lastFrame;
-        lastFrame = now;
-
-        if (delta < 100) {
-            drawRain();
-            drawSmoke();
-            updateVehicle(now);
-            updatePanel();
-            updateGauge(now);
+        if (!running) {
+            animationFrame = null;
+            return;
         }
 
-        animationFrame = requestAnimationFrame(animate);
+        drawRain();
+        drawSmoke();
+
+        if (!reduceMotion) {
+            updateVehicle(now);
+        }
+
+        updatePanel();
+        updateGauge(now);
+
+        animationFrame =
+            requestAnimationFrame(animate);
     }
+
+    // ==========================================
+    // RESIZE
+    // ==========================================
 
     function resize() {
         resizeCanvases();
 
         const cfg = VEHICLES[currentVehicle];
 
-        if (vehicleElement) {
-            cfg.width = window.innerWidth < 760
-                ? (currentVehicle === "bike" ? 190 : 230)
-                : (currentVehicle === "bike" ? 280 : 360);
+        cfg.width = window.innerWidth < 760
+            ? (currentVehicle === "bike" ? 190 : 230)
+            : (currentVehicle === "bike" ? 280 : 360);
 
-            vehicleElement.style.width = `${cfg.width}px`;
+        if (vehicleElement) {
+            vehicleElement.style.width =
+                `${cfg.width}px`;
         }
     }
 
-    function init() {
-        setupCanvases();
-        createVehicleElement();
-        createPanel();
-        createGauge();
-
-        window.addEventListener("resize", resize);
-
-        animationFrame = requestAnimationFrame(animate);
-    }
+    // ==========================================
+    // PUBLIC CONTROLS
+    // ==========================================
 
     window.portfolioFX = {
         play() {
             running = true;
+
+            if (reduceMotion) return;
+
             setPhase("enter");
 
             if (!animationFrame) {
-                animationFrame = requestAnimationFrame(animate);
+                animationFrame =
+                    requestAnimationFrame(animate);
             }
         },
 
@@ -550,7 +717,10 @@
 
             loadVehicle(type);
             smokeParticles = [];
-            setPhase("enter");
+
+            if (!reduceMotion) {
+                setPhase("enter");
+            }
         },
 
         toggleRain(enabled) {
@@ -562,5 +732,29 @@
         }
     };
 
+    // ==========================================
+    // INITIALIZE
+    // ==========================================
+
+    function init() {
+        setupCanvases();
+
+        createVehicleElement();
+
+        createPanel();
+
+        createGauge();
+
+        window.addEventListener("resize", resize);
+
+        animationFrame =
+            requestAnimationFrame(animate);
+
+        console.log("Portfolio FX initialized.");
+        console.log("Bike asset:", VEHICLE_ASSETS.bike);
+        console.log("Car asset:", VEHICLE_ASSETS.car);
+    }
+
     init();
+
 })();
