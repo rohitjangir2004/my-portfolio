@@ -1,320 +1,566 @@
+
 (() => {
     "use strict";
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    const small = innerWidth < 760;
-    const rand = (a, b) => a + Math.random() * (b - a);
+    if (reduceMotion) return;
 
-    // ---------- VEHICLE DRAWINGS (side view, facing right) ----------
-    const BIKE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 86">
-<path d="M40 69 L92 58" stroke="#3a414d" stroke-width="5" stroke-linecap="round"/>
-<path d="M152 69 L140 40" stroke="#b9c1cd" stroke-width="4" stroke-linecap="round"/>
-<path d="M72 52 L126 50 L120 70 L80 72 Z" fill="#232831"/>
-<path d="M82 68 Q50 72 16 60" stroke="#8a93a1" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M18 40 L50 33 L90 30 L88 50 L30 50 Z" fill="#0d0f13"/>
-<path d="M18 40 L50 33 L90 30" stroke="#8dff3a" stroke-width="2.4" fill="none"/>
-<path d="M88 30 L120 30 L146 40 L170 54 L168 58 L128 56 L96 52 Z" fill="#0d0f13"/>
-<path d="M120 30 L146 40 L170 54" stroke="#8dff3a" stroke-width="2.6" fill="none"/>
-<path d="M126 31 L136 22 L146 38 Z" fill="#7fd6ff" opacity=".8"/>
-<path d="M150 48 L172 53 L152 56 Z" fill="#8dff3a"/>
-<path d="M62 36 Q76 14 106 22 L128 34 L120 38 Q104 30 90 40 Z" fill="#2b313c"/>
-<path d="M66 33 Q78 18 104 24" stroke="#8dff3a" stroke-width="2" fill="none"/>
-<circle cx="112" cy="18" r="9" fill="#f1f3f7"/>
-<path d="M104 17 L121 15 L121 21 L106 22 Z" fill="#0f1217"/>
-<path d="M116 28 L136 38" stroke="#2b313c" stroke-width="6" stroke-linecap="round"/>
-<g class="fx-wheel fx-rear"><circle cx="40" cy="69" r="17" fill="#0e0f12" stroke="#cfd5de" stroke-width="3"/><circle cx="40" cy="69" r="6" fill="#2a2f38"/><path d="M40 54 L40 84 M25 69 L55 69 M29 58 L51 80 M51 58 L29 80" stroke="#9aa3b0" stroke-width="1.6"/></g>
-<g class="fx-wheel fx-front"><circle cx="152" cy="69" r="17" fill="#0e0f12" stroke="#cfd5de" stroke-width="3"/><circle cx="152" cy="69" r="6" fill="#2a2f38"/><path d="M152 54 L152 84 M137 69 L167 69 M141 58 L163 80 M163 58 L141 80" stroke="#9aa3b0" stroke-width="1.6"/></g>
-</svg>`;
+    const VEHICLE_ASSETS = {
+        bike: "assets/vehicles/ninja-h2r.png",
+        car: "assets/vehicles/amg-gt3.png"
+    };
 
-    const CAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80">
-<rect x="4" y="22" width="40" height="5" rx="2" fill="#2a2f38"/>
-<rect x="9" y="26" width="3" height="16" fill="#2a2f38"/>
-<rect x="34" y="26" width="3" height="14" fill="#2a2f38"/>
-<path d="M8 64 L9 52 Q11 46 26 44 L62 41 Q80 24 108 22 L138 22 Q154 24 164 40 L200 47 Q214 50 214 60 L214 66 L8 66 Z" fill="#c4ccd8"/>
-<path d="M8 60 L214 60 L214 66 L8 66 Z" fill="#14171c"/>
-<path d="M82 40 Q92 28 110 27 L134 27 Q146 28 154 40 Z" fill="#16313a"/>
-<path d="M30 52 L206 54 L206 56 L30 54 Z" fill="#19e3d1"/>
-<path d="M118 28 L116 58" stroke="#5b6472" stroke-width="1.2"/>
-<circle cx="98" cy="48" r="7" fill="#fff"/>
-<text x="98" y="51.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#111" font-family="Arial">63</text>
-<path d="M196 50 L210 52 L208 55 L194 53 Z" fill="#fff6c8"/>
-<rect x="8" y="50" width="5" height="4" fill="#ff2e3a"/>
-<rect x="190" y="64" width="26" height="3" rx="1.5" fill="#12151a"/>
-<circle cx="52" cy="62" r="20" fill="#0b0d11"/>
-<circle cx="168" cy="62" r="20" fill="#0b0d11"/>
-<g class="fx-wheel fx-rear"><circle cx="52" cy="62" r="16" fill="#101216" stroke="#cfd5de" stroke-width="2.5"/><circle cx="52" cy="62" r="8" fill="#2a2f38"/><path d="M52 48 L52 76 M38 62 L66 62 M42 52 L62 72 M62 52 L42 72" stroke="#aeb6c2" stroke-width="2"/></g>
-<g class="fx-wheel fx-front"><circle cx="168" cy="62" r="16" fill="#101216" stroke="#cfd5de" stroke-width="2.5"/><circle cx="168" cy="62" r="8" fill="#2a2f38"/><path d="M168 48 L168 76 M154 62 L182 62 M158 52 L178 72 M178 52 L158 72" stroke="#aeb6c2" stroke-width="2"/></g>
-</svg>`;
+    const VEHICLES = {
+        bike: {
+            name: "KAWASAKI NINJA H2R",
+            asset: VEHICLE_ASSETS.bike,
+            width: window.innerWidth < 760 ? 190 : 280,
+            heightRatio: 0.58,
+            smokeColor: "rgba(210,220,230,.30)"
+        },
+        car: {
+            name: "MERCEDES-AMG GT3",
+            asset: VEHICLE_ASSETS.car,
+            width: window.innerWidth < 760 ? 230 : 360,
+            heightRatio: 0.48,
+            smokeColor: "rgba(190,200,210,.38)"
+        }
+    };
 
-    // ---------- CANVASES ----------
-    function makeCanvas(id) {
-        const canvas = document.createElement("canvas");
-        canvas.id = id;
-        canvas.setAttribute("aria-hidden", "true");
-        document.body.appendChild(canvas);
+    let currentVehicle = "bike";
+    let phase = "wait";
+    let phaseStarted = performance.now();
+    let lastFrame = 0;
+    let animationFrame = null;
+    let smokeParticles = [];
+    let rainDrops = [];
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let vehicleImage = null;
+    let vehicleElement = null;
+    let rainCanvas = null;
+    let smokeCanvas = null;
+    let rainContext = null;
+    let smokeContext = null;
+    let rainEnabled = true;
+    let smokeEnabled = true;
+    let running = true;
+
+    const random = (min, max) =>
+        Math.random() * (max - min) + min;
+
+    const clamp = (value, min, max) =>
+        Math.max(min, Math.min(max, value));
+
+    const createCanvas = (id, zIndex) => {
+        let canvas = document.getElementById(id);
+
+        if (!canvas) {
+            canvas = document.createElement("canvas");
+            canvas.id = id;
+            document.body.appendChild(canvas);
+        }
+
+        Object.assign(canvas.style, {
+            position: "fixed",
+            inset: "0",
+            width: "100%",
+            height: "100%",
+            pointerEvents: "none",
+            zIndex: String(zIndex)
+        });
+
         return canvas;
+    };
+
+    function setupCanvases() {
+        rainCanvas = createCanvas("fx-rain", 5);
+        smokeCanvas = createCanvas("fx-smoke", 7);
+
+        rainContext = rainCanvas.getContext("2d");
+        smokeContext = smokeCanvas.getContext("2d");
+
+        resizeCanvases();
     }
 
-    const rain = makeCanvas("fx-rain");
-    const smoke = makeCanvas("fx-smoke");
-    const rctx = rain.getContext("2d");
-    const sctx = smoke.getContext("2d");
+    function resizeCanvases() {
+        width = window.innerWidth;
+        height = window.innerHeight;
 
-    const FS = 16;
-    const CHARS = "01{}<>/;=+*#$%&ABCDEF";
-    let W = 0, H = 0, drops = [];
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    function resize() {
-        W = rain.width = smoke.width = innerWidth;
-        H = rain.height = smoke.height = innerHeight;
-        drops = Array.from({ length: Math.floor(W / FS) }, () => rand(-40, H / FS));
+        [rainCanvas, smokeCanvas].forEach(canvas => {
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+
+            const ctx = canvas.getContext("2d");
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+
+        createRain();
     }
 
-    resize();
-    addEventListener("resize", resize);
+    function createRain() {
+        rainDrops = [];
 
-    // ---------- CODE RAIN ----------
+        const amount = width < 760 ? 45 : 100;
+
+        for (let i = 0; i < amount; i++) {
+            rainDrops.push({
+                x: random(0, width),
+                y: random(0, height),
+                length: random(8, 19),
+                speed: random(5, 12),
+                opacity: random(0.08, 0.28)
+            });
+        }
+    }
+
     function drawRain() {
-        rctx.clearRect(0, 0, W, H);
-        rctx.font = FS + "px monospace";
+        if (!rainEnabled || !rainContext) return;
 
-        drops.forEach((row, i) => {
-            for (let k = 0; k < 12; k++) {
-                const y = (row - k) * FS;
-                if (y < 0 || y > H) continue;
+        rainContext.clearRect(0, 0, width, height);
+        rainContext.lineWidth = 1;
 
-                rctx.fillStyle = k === 0
-                    ? "rgba(141,255,58,0.9)"
-                    : "rgba(25,227,209," + (0.5 - k * 0.04) + ")";
+        rainDrops.forEach(drop => {
+            rainContext.beginPath();
+            rainContext.strokeStyle =
+                `rgba(180,200,220,${drop.opacity})`;
 
-                rctx.fillText(CHARS[(Math.random() * CHARS.length) | 0], i * FS, y);
-            }
+            rainContext.moveTo(drop.x, drop.y);
+            rainContext.lineTo(
+                drop.x - 3,
+                drop.y + drop.length
+            );
 
-            drops[i] += 0.5;
+            rainContext.stroke();
 
-            if ((drops[i] - 12) * FS > H && Math.random() > 0.97) {
-                drops[i] = rand(-20, 0);
+            drop.y += drop.speed;
+            drop.x -= 1.5;
+
+            if (drop.y > height) {
+                drop.y = -drop.length;
+                drop.x = random(0, width);
             }
         });
     }
 
-    // ---------- TYRE SMOKE ----------
-    const puffs = [];
+    function addSmoke(x, y, amount = 2) {
+        for (let i = 0; i < amount; i++) {
+            smokeParticles.push({
+                x: x + random(-12, 12),
+                y: y + random(-8, 8),
+                radius: random(7, 16),
+                speedX: random(-1.8, 0.8),
+                speedY: random(-2.5, -0.5),
+                life: 1,
+                decay: random(0.006, 0.016)
+            });
+        }
 
-    function puff(x, y, power) {
-        if (puffs.length > 320) return;
-
-        puffs.push({
-            x: x + rand(-6, 6),
-            y: y + rand(-4, 2),
-            vx: -rand(0.6, 3.2) * power,
-            vy: -rand(0.4, 2.4),
-            r: rand(7, 15),
-            a: rand(0.32, 0.55)
-        });
+        if (smokeParticles.length > 220) {
+            smokeParticles.splice(
+                0,
+                smokeParticles.length - 220
+            );
+        }
     }
 
     function drawSmoke() {
-        sctx.clearRect(0, 0, W, H);
+        if (!smokeContext) return;
 
-        for (let i = puffs.length - 1; i >= 0; i--) {
-            const p = puffs[i];
+        smokeContext.clearRect(0, 0, width, height);
 
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vx *= 0.97;
-            p.r += 0.85;
-            p.a -= 0.011;
-
-            if (p.a <= 0) {
-                puffs.splice(i, 1);
-                continue;
-            }
-
-            sctx.beginPath();
-            sctx.fillStyle = "rgba(226,229,240," + p.a + ")";
-            sctx.arc(p.x, p.y, p.r, 0, 6.283);
-            sctx.fill();
+        if (!smokeEnabled) {
+            smokeParticles = [];
+            return;
         }
+
+        const cfg = VEHICLES[currentVehicle];
+
+        smokeParticles.forEach(particle => {
+            particle.x += particle.speedX;
+            particle.y += particle.speedY;
+            particle.radius += 0.12;
+            particle.life -= particle.decay;
+
+            smokeContext.beginPath();
+            smokeContext.fillStyle =
+                `rgba(185,195,205,${particle.life * 0.18})`;
+
+            smokeContext.shadowBlur = 18;
+            smokeContext.shadowColor = cfg.smokeColor;
+
+            smokeContext.arc(
+                particle.x,
+                particle.y,
+                particle.radius,
+                0,
+                Math.PI * 2
+            );
+
+            smokeContext.fill();
+        });
+
+        smokeContext.shadowBlur = 0;
+
+        smokeParticles = smokeParticles.filter(
+            particle => particle.life > 0
+        );
     }
 
-    // ---------- VEHICLE (bike: burnout + wheelie, car: burnout + drift) ----------
-    const ride = document.createElement("div");
-    ride.className = "fx-vehicle";
-    ride.setAttribute("aria-hidden", "true");
-    document.body.appendChild(ride);
+    function createVehicleElement() {
+        vehicleElement = document.createElement("div");
+        vehicleElement.className = "fx-vehicle";
 
-    const DEF = {
-        bike: { svg: BIKE_SVG, w: small ? 125 : 185, rear: 40 / 190, pivot: "21% 98%" },
-        car:  { svg: CAR_SVG,  w: small ? 150 : 230, rear: 52 / 220, pivot: "50% 100%" }
-    };
+        Object.assign(vehicleElement.style, {
+            position: "fixed",
+            left: "0",
+            bottom: "7%",
+            width: "280px",
+            height: "auto",
+            zIndex: "8",
+            pointerEvents: "none",
+            opacity: "0",
+            transform: "translateX(-120%)",
+            willChange: "transform, opacity",
+            filter: "drop-shadow(0 15px 20px rgba(0,0,0,.5))"
+        });
 
-    let kind = "bike", cfg = DEF.bike;
-    let x = -400, startX = -400, phase = "wait", t = 0, v = 0, waitFor = 2.5, acc = 0;
+        vehicleImage = document.createElement("img");
+        vehicleImage.alt = "Animated vehicle";
+        vehicleImage.draggable = false;
 
-    function setKind(name) {
-        kind = name;
-        cfg = DEF[name];
-        ride.innerHTML = cfg.svg;
-        ride.style.width = cfg.w + "px";
-        ride.style.transformOrigin = cfg.pivot;
-        startX = -cfg.w - 40;
-        x = startX;
+        Object.assign(vehicleImage.style, {
+            display: "block",
+            width: "100%",
+            height: "auto",
+            objectFit: "contain"
+        });
+
+        vehicleElement.appendChild(vehicleImage);
+        document.body.appendChild(vehicleElement);
+
+        loadVehicle(currentVehicle);
     }
 
-    function setSpin(rear, front) {
-        ride.style.setProperty("--spin-r", rear + "s");
-        ride.style.setProperty("--spin-f", front + "s");
+    function loadVehicle(type) {
+        currentVehicle = type;
+
+        const cfg = VEHICLES[type];
+
+        vehicleImage.onload = () => {
+            if (currentVehicle !== type) return;
+
+            vehicleElement.style.width =
+                `${cfg.width}px`;
+
+            vehicleElement.style.opacity = "1";
+        };
+
+        vehicleImage.onerror = () => {
+            console.error(
+                "Vehicle image could not load:",
+                cfg.asset
+            );
+
+            vehicleElement.style.opacity = "0";
+        };
+
+        vehicleImage.src = cfg.asset;
+        vehicleImage.alt = cfg.name;
     }
 
-    function go(next) {
-        phase = next;
-        t = 0;
-
-        if (next === "enter") setSpin(0.1, 0.1);
-        if (next === "burn") setSpin(0.05, 60);
-        if (next === "wheelie") { v = 160; setSpin(0.06, 60); }
-        if (next === "drift") { v = 120; setSpin(0.08, 0.12); }
+    function setPhase(nextPhase) {
+        phase = nextPhase;
+        phaseStarted = performance.now();
     }
 
-    function finish() {
-        phase = "wait";
-        t = 0;
-        waitFor = rand(5, 8);
-        setKind(kind === "bike" ? "car" : "bike");
+    function elapsed(now) {
+        return now - phaseStarted;
     }
 
-    ride.addEventListener("click", () => {
-        for (let k = 0; k < 36; k++) puff(x + cfg.rear * cfg.w, H - 8, 2.2);
-    });
+    function updateVehicle(now) {
+        if (!vehicleElement) return;
 
-    function update(dt) {
-        t += dt;
+        const cfg = VEHICLES[currentVehicle];
+        const time = elapsed(now);
 
-        let rot = 0, ry = 0, y = 0, rate = 0, power = 1;
-        const stopX = W * 0.32;
+        const vehicleWidth = cfg.width;
+        const vehicleHeight =
+            vehicleWidth * cfg.heightRatio;
+
+        const ground = height * 0.82;
+        const startX = -vehicleWidth - 50;
+        const endX = width + 50;
+
+        let x = startX;
+        let y = ground - vehicleHeight;
+        let rotation = 0;
+        let scale = 1;
+        let opacity = 1;
 
         if (phase === "wait") {
-            if (t >= waitFor) go("enter");
-        } else if (phase === "enter") {
-            const p = Math.min(t / 1.2, 1);
-            x = startX + (stopX - startX) * (1 - Math.pow(1 - p, 2.4));
-            rate = 25;
-            if (p >= 1) go("burn");
-        } else if (phase === "burn") {
-            x = stopX + rand(-1.5, 1.5);
-            y = rand(-1.4, 0);
-            if (kind === "bike") rot = rand(-0.7, 0.7);
-            else ry = 9 * Math.sin(t * 6);
-            rate = 190;
-            power = 1.8;
-            if (t >= 2.2) go(kind === "bike" ? "wheelie" : "drift");
-        } else if (phase === "wheelie") {
-            v += 1500 * dt;
-            x += v * dt;
-            rot = -26 * Math.min(t / 0.7, 1);
-            rate = 70;
-            power = 1.2;
-            if (x > W + cfg.w) finish();
-        } else if (phase === "drift") {
-            v = 120 + 640 * Math.min(t / 1.4, 1);
-            x += v * dt;
-            ry = 20 + 9 * Math.sin(t * 4);
-            rot = -4 * Math.sin(t * 4);
-            y = rand(-1, 0);
-            rate = 150;
-            power = 1.4;
-            if (x > W + cfg.w) finish();
+            opacity = 0;
+            x = startX;
+
+            if (time > 2500) {
+                setPhase("enter");
+            }
         }
 
-        acc += rate * dt;
+        else if (phase === "enter") {
+            const progress = clamp(time / 2300, 0, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
 
-        while (acc >= 1) {
-            puff(x + cfg.rear * cfg.w, H - 8, power);
-            acc -= 1;
+            x = startX + (width * 0.55 - startX) * eased;
+
+            if (progress >= 1) {
+                setPhase("burn");
+            }
         }
 
-        ride.style.transform = kind === "car"
-            ? "translate3d(" + x + "px," + y + "px,0) perspective(800px) rotateY(" + ry + "deg) rotateZ(" + rot + "deg)"
-            : "translate3d(" + x + "px," + y + "px,0) rotate(" + rot + "deg)";
+        else if (phase === "burn") {
+            x = width * 0.55;
+
+            if (currentVehicle === "car") {
+                rotation = Math.sin(time * 0.018) * 2.5;
+                x += Math.sin(time * 0.012) * 7;
+
+                if (Math.random() > 0.35) {
+                    addSmoke(x + vehicleWidth * 0.2, ground - 8, 2);
+                }
+            } else {
+                x += Math.sin(time * 0.01) * 3;
+                y -= Math.abs(Math.sin(time * 0.012)) * 4;
+
+                if (Math.random() > 0.7) {
+                    addSmoke(x + vehicleWidth * 0.2, ground - 5, 1);
+                }
+            }
+
+            if (time > 4300) {
+                setPhase("exit");
+            }
+        }
+
+        else if (phase === "exit") {
+            const progress = clamp(time / 1800, 0, 1);
+
+            x = width * 0.55 +
+                (endX - width * 0.55) * progress;
+
+            opacity = 1 - progress;
+
+            if (progress >= 1) {
+                const next = currentVehicle === "bike"
+                    ? "car"
+                    : "bike";
+
+                loadVehicle(next);
+                smokeParticles = [];
+                setPhase("wait");
+            }
+        }
+
+        vehicleElement.style.opacity = String(opacity);
+
+        vehicleElement.style.transform =
+            `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg) scale(${scale})`;
     }
 
-    setKind("bike");
+    function createPanel() {
+        if (document.getElementById("fx-panel")) return;
 
-    // ---------- SIDE PANELS (only big screens) ----------
-    if (!small) {
-        const term = document.createElement("aside");
-        term.className = "fx-panel fx-terminal";
-        term.setAttribute("aria-hidden", "true");
+        const panel = document.createElement("div");
+        panel.id = "fx-panel";
+        panel.className = "fx-panel";
 
-        const head = document.createElement("div");
-        head.className = "fx-head";
-        head.textContent = "● ● ●  root@rohit";
+        Object.assign(panel.style, {
+            position: "fixed",
+            left: "22px",
+            bottom: "22px",
+            zIndex: "12",
+            padding: "12px 15px",
+            color: "#ff8a32",
+            background: "rgba(8,10,14,.72)",
+            border: "1px solid rgba(255,130,40,.25)",
+            borderRadius: "8px",
+            font: "11px monospace",
+            letterSpacing: "1.5px",
+            pointerEvents: "none",
+            backdropFilter: "blur(10px)"
+        });
 
-        const body = document.createElement("div");
-        term.append(head, body);
-        document.body.appendChild(term);
+        panel.innerHTML = `
+            <div style="opacity:.55;margin-bottom:6px">
+                SYSTEM / VEHICLE FX
+            </div>
+            <div id="fx-vehicle-name">
+                KAWASAKI NINJA H2R
+            </div>
+            <div id="fx-status" style="margin-top:6px;color:#aaa">
+                SYSTEM READY
+            </div>
+        `;
 
-        const lines = [
-            "scanning ports...", "handshake [OK]", "loading modules...",
-            "compiling css...", "bypass firewall [OK]", "fetching public-data.json",
-            "decrypting skills...", "deploy to github pages", "rpm 9000 // redline",
-            "access granted"
-        ];
+        document.body.appendChild(panel);
+    }
 
-        let n = 0;
+    function updatePanel() {
+        const name = document.getElementById(
+            "fx-vehicle-name"
+        );
 
-        setInterval(() => {
-            if (document.hidden) return;
+        const status = document.getElementById("fx-status");
 
-            const row = document.createElement("div");
-            row.textContent = "> " + lines[n++ % lines.length];
-            body.appendChild(row);
-
-            while (body.children.length > 12) body.firstChild.remove();
-        }, 900);
-
-        const gauge = document.createElement("aside");
-        gauge.className = "fx-panel fx-gauge";
-        gauge.setAttribute("aria-hidden", "true");
-
-        const label = document.createElement("div");
-        label.className = "fx-head";
-        label.textContent = "RPM // REDLINE";
-
-        const bars = document.createElement("div");
-        bars.className = "fx-bars";
-
-        for (let i = 0; i < 14; i++) {
-            const bar = document.createElement("i");
-            bar.style.setProperty("--d", (i * 0.12) + "s");
-            bar.style.setProperty("--s", (0.8 + Math.random()) + "s");
-            bars.appendChild(bar);
+        if (name) {
+            name.textContent = VEHICLES[currentVehicle].name;
         }
 
-        gauge.append(label, bars);
+        if (status) {
+            status.textContent =
+                phase.toUpperCase().replace("-", " ");
+        }
+    }
+
+    function createGauge() {
+        if (document.getElementById("fx-gauge")) return;
+
+        const gauge = document.createElement("div");
+        gauge.id = "fx-gauge";
+        gauge.className = "fx-gauge";
+
+        Object.assign(gauge.style, {
+            position: "fixed",
+            right: "22px",
+            bottom: "22px",
+            zIndex: "12",
+            color: "#ff8a32",
+            font: "11px monospace",
+            letterSpacing: "1px",
+            textAlign: "right",
+            pointerEvents: "none",
+            textShadow: "0 0 10px rgba(255,130,40,.5)"
+        });
+
+        gauge.innerHTML = `
+            <div style="opacity:.6">ENGINE STATUS</div>
+            <div id="fx-rpm" style="font-size:22px;margin-top:4px">
+                0000 RPM
+            </div>
+        `;
+
         document.body.appendChild(gauge);
     }
 
-    // ---------- MAIN LOOP ----------
-    let last = 0;
+    function updateGauge(now) {
+        const rpmElement = document.getElementById("fx-rpm");
 
-    function loop(now) {
-        requestAnimationFrame(loop);
+        if (!rpmElement) return;
 
-        if (document.hidden) { last = now; return; }
+        let rpm = 900;
 
-        const elapsed = now - last;
-        if (elapsed < 33) return;
+        if (phase === "enter") {
+            rpm = 2500 + Math.sin(now * 0.01) * 400;
+        }
 
-        const dt = Math.min(elapsed, 80) / 1000;
-        last = now;
+        if (phase === "burn") {
+            rpm = 6500 + Math.sin(now * 0.025) * 900;
+        }
 
-        if (!small) drawRain();
-        drawSmoke();
-        update(dt);
+        if (phase === "exit") {
+            rpm = 5000 - Math.sin(now * 0.01) * 500;
+        }
+
+        rpmElement.textContent =
+            `${Math.round(rpm).toString().padStart(4, "0")} RPM`;
     }
 
-    requestAnimationFrame(loop);
+    function animate(now) {
+        if (!running) return;
+
+        const delta = now - lastFrame;
+        lastFrame = now;
+
+        if (delta < 100) {
+            drawRain();
+            drawSmoke();
+            updateVehicle(now);
+            updatePanel();
+            updateGauge(now);
+        }
+
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    function resize() {
+        resizeCanvases();
+
+        const cfg = VEHICLES[currentVehicle];
+
+        if (vehicleElement) {
+            cfg.width = window.innerWidth < 760
+                ? (currentVehicle === "bike" ? 190 : 230)
+                : (currentVehicle === "bike" ? 280 : 360);
+
+            vehicleElement.style.width = `${cfg.width}px`;
+        }
+    }
+
+    function init() {
+        setupCanvases();
+        createVehicleElement();
+        createPanel();
+        createGauge();
+
+        window.addEventListener("resize", resize);
+
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    window.portfolioFX = {
+        play() {
+            running = true;
+            setPhase("enter");
+
+            if (!animationFrame) {
+                animationFrame = requestAnimationFrame(animate);
+            }
+        },
+
+        stop() {
+            running = false;
+
+            if (animationFrame) {
+                cancelAnimationFrame(animationFrame);
+                animationFrame = null;
+            }
+        },
+
+        currentVehicle() {
+            return currentVehicle;
+        },
+
+        setVehicle(type) {
+            if (!VEHICLES[type]) return;
+
+            loadVehicle(type);
+            smokeParticles = [];
+            setPhase("enter");
+        },
+
+        toggleRain(enabled) {
+            rainEnabled = Boolean(enabled);
+        },
+
+        toggleSmoke(enabled) {
+            smokeEnabled = Boolean(enabled);
+        }
+    };
+
+    init();
 })();

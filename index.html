@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080808">
     <title>My Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fx.css">
 </head>
 
 <body id="top">
@@ -193,7 +196,6 @@
 
                 publicSettings = settings;
 
-                // WEBSITE SETTINGS
                 const title = settings.title || "My Portfolio";
 
                 document.title = title;
@@ -205,15 +207,12 @@
                 getElement("footer-tagline").textContent =
                     settings.tagline || "Designed and developed by me.";
 
-                // HERO SECTION: WEBSITE SETTINGS ABOUT
                 getElement("hero-about").textContent =
                     settings.about || "I am a BCA student interested in technology.";
 
-                // ABOUT ME SECTION: MY PROFILE ABOUT
                 getElement("about-text").textContent =
                     profile.about || "Welcome to my portfolio.";
 
-                // PROFILE DATA
                 getElement("profile-name").textContent =
                     profile.name || "a BCA Student";
 
@@ -223,14 +222,12 @@
                 getElement("education-text").textContent =
                     profile.education || "Education details will be updated soon.";
 
-                // CONTACT
                 const emailDisplay = getElement("contact-email-display");
 
                 emailDisplay.textContent = isValidEmail(settings.contactEmail)
                     ? "Email: " + settings.contactEmail
                     : "";
 
-                // PROJECTS
                 loadPublicProjects(projects);
 
             } catch (error) {
@@ -335,7 +332,6 @@
         }
 
         // CONTACT FORM (Web3Forms)
-        // Apni Web3Forms access key yahan daalo (quotes rehne do).
         const WEB3FORMS_KEY = "d57a1e9f-ffdf-4fa9-a585-ccb385a36851";
 
         getElement("contact-form").addEventListener("submit", async function (event) {
@@ -468,10 +464,14 @@
     </script>
 
     <!-- GoatCounter Analytics -->
-    <script data-goatcounter="https://rohitjangir.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+    <script
+        data-goatcounter="https://rohitjangir.goatcounter.com/count"
+        async
+        src="//gc.zgo.at/count.js">
+    </script>
 
-            <script src="fx.js" defer></script>
-            
+    <!-- Vehicle and visual FX -->
+    <script src="fx.js" defer></script>
+
 </body>
 </html>
