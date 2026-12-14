@@ -1,477 +1,227 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080808">
-    <title>My Portfolio</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="fx.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06070b">
+<title>My Portfolio</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body id="top">
 
-    <header class="hero-content">
-        <img src="profile.jpg" alt="My Profile Photo" width="200">
-
-        <div class="hero-text">
-            <h1 id="site-title">Welcome to My Portfolio</h1>
-            <h2>Hello, I'm <span id="profile-name">a BCA Student</span></h2>
-
-            <h3 class="typing-line">
-                <span id="typing-text"></span><span class="typing-cursor">|</span>
-            </h3>
-
-            <p id="hero-about">
-                I am a BCA student passionate about technology and web development.
-            </p>
-        </div>
-    </header>
-
-    <nav class="navbar">
-        <a href="#top" class="logo" id="nav-site-title">MyPortfolio</a>
-
-        <div class="nav-links">
-            <a href="#top">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
-
-    <main>
-
-        <section class="content-section" id="about-section">
-            <h2 id="about">About Me</h2>
-            <p id="about-text">Loading...</p>
-        </section>
-
-        <section class="content-section">
-            <h2 id="skills">My Skills</h2>
-            <p id="skills-text">Loading...</p>
-        </section>
-
-        <section class="content-section">
-            <h2>Education</h2>
-            <p id="education-text">Loading...</p>
-        </section>
-
-        <section class="content-section">
-            <h2>My Certifications</h2>
-            <ul>
-                <li>Full Stack Web Development</li>
-                <li>Software Development Foundations</li>
-                <li>Software Engineering Practices</li>
-                <li>Information Technology Foundations</li>
-                <li>Web Services Fundamentals</li>
-            </ul>
-        </section>
-
-        <section class="content-section projects-section">
-            <h2 id="projects">My Projects</h2>
-            <p class="section-description">
-                Explore some of my development projects.
-            </p>
-
-            <div id="public-projects" class="public-projects">
-                <p>Loading projects...</p>
-            </div>
-        </section>
-
-        <section class="content-section">
-            <h2>My Links</h2>
-
-            <div class="social-links">
-                <a href="https://github.com/rohitjangir2004"
-                   target="_blank" rel="noopener noreferrer">GitHub</a>
-
-                <a href="https://www.linkedin.com/in/rohit-kumar-jangir-383549395/"
-                   target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
-        </section>
-
-        <section class="content-section">
-            <h2 id="contact">Contact Me</h2>
-            <p id="contact-email-display"></p>
-
-            <form id="contact-form">
-                <label for="name">Your Name:</label><br>
-                <input type="text" id="name" name="name"
-                       placeholder="Enter your name" maxlength="100" required>
-
-                <br><br>
-
-                <label for="email">Your Email:</label><br>
-                <input type="email" id="email" name="email"
-                       placeholder="Enter your email" maxlength="254" required>
-
-                <br><br>
-
-                <label for="message">Your Message:</label><br>
-                <textarea id="message" name="message"
-                          placeholder="Write your message" maxlength="5000" required></textarea>
-
-                <br><br>
-                <button type="submit">Send Message</button>
-            </form>
-
-            <p id="contact-status" role="status" aria-live="polite"></p>
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        <h3 id="footer-site-title">My Portfolio</h3>
-        <p id="footer-tagline">Designed and developed by me.</p>
-        <a href="#top">Back to Top ↑</a>
-
-        <p class="copyright">
-            © 2026 <span id="footer-copyright-title">My Portfolio</span>.
-            All Rights Reserved.
-        </p>
-    </footer>
-
-    <script>
-        let publicSettings = {};
-
-        const getElement = (id) => document.getElementById(id);
-
-        function isValidEmail(value) {
-            return typeof value === "string" &&
-                /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-        }
-
-        function safeUrl(value) {
-            if (!value || typeof value !== "string") return null;
-
-            try {
-                const url = new URL(value);
-
-                return ["https:", "http:"].includes(url.protocol)
-                    ? url.href
-                    : null;
-            } catch {
-                return null;
-            }
-        }
-
-        function safeImageUrl(value) {
-            if (!value || typeof value !== "string") return null;
-
-            try {
-                const url = new URL(value, window.location.href);
-
-                return ["https:", "http:"].includes(url.protocol)
-                    ? url.href
-                    : null;
-            } catch {
-                return null;
-            }
-        }
-
-        async function loadPublicData() {
-            try {
-                const response = await fetch("./public-data.json?t=" + Date.now(), {
-                    cache: "no-store"
-                });
-
-                if (!response.ok) {
-                    throw new Error("HTTP " + response.status);
-                }
-
-                const data = await response.json();
-
-                if (!data || typeof data !== "object") {
-                    throw new Error("Invalid public data.");
-                }
-
-                const settings = data.settings || {};
-                const profile = data.profile || {};
-                const projects = Array.isArray(data.projects)
-                    ? data.projects
-                    : [];
-
-                publicSettings = settings;
-
-                const title = settings.title || "My Portfolio";
-
-                document.title = title;
-                getElement("site-title").textContent = title;
-                getElement("nav-site-title").textContent = title;
-                getElement("footer-site-title").textContent = title;
-                getElement("footer-copyright-title").textContent = title;
-
-                getElement("footer-tagline").textContent =
-                    settings.tagline || "Designed and developed by me.";
-
-                getElement("hero-about").textContent =
-                    settings.about || "I am a BCA student interested in technology.";
-
-                getElement("about-text").textContent =
-                    profile.about || "Welcome to my portfolio.";
-
-                getElement("profile-name").textContent =
-                    profile.name || "a BCA Student";
-
-                getElement("skills-text").textContent =
-                    profile.skills || "Skills will be updated soon.";
-
-                getElement("education-text").textContent =
-                    profile.education || "Education details will be updated soon.";
-
-                const emailDisplay = getElement("contact-email-display");
-
-                emailDisplay.textContent = isValidEmail(settings.contactEmail)
-                    ? "Email: " + settings.contactEmail
-                    : "";
-
-                loadPublicProjects(projects);
-
-            } catch (error) {
-                console.error("Public data error:", error);
-
-                getElement("public-projects").textContent =
-                    "Portfolio information is temporarily unavailable.";
-
-                getElement("hero-about").textContent =
-                    "Portfolio information is temporarily unavailable.";
-
-                getElement("about-text").textContent =
-                    "Portfolio information is temporarily unavailable.";
-
-                getElement("contact-status").textContent =
-                    "Please try again later.";
-            }
-        }
-
-        function createProjectElement(project) {
-            const card = document.createElement("article");
-            card.className = "public-project-card reveal";
-
-            const imageUrl = safeImageUrl(project.image);
-
-            if (imageUrl) {
-                const image = document.createElement("img");
-                image.src = imageUrl;
-                image.alt = project.title || "Project image";
-                image.className = "public-project-image";
-                image.loading = "lazy";
-                image.referrerPolicy = "no-referrer";
-
-                image.addEventListener("error", () => image.remove());
-                card.appendChild(image);
-            }
-
-            const content = document.createElement("div");
-            content.className = "public-project-content";
-
-            const title = document.createElement("h3");
-            title.textContent = project.title || "Untitled Project";
-
-            const description = document.createElement("p");
-            description.textContent = project.description || "";
-
-            const technologies = document.createElement("p");
-            technologies.className = "project-technologies";
-            technologies.textContent = project.technologies
-                ? "Technologies: " + project.technologies
-                : "";
-
-            content.append(title, description, technologies);
-
-            const links = document.createElement("div");
-            links.className = "public-project-links";
-
-            const github = safeUrl(project.githubUrl);
-            const demo = safeUrl(project.liveDemoUrl);
-
-            if (github) {
-                const link = document.createElement("a");
-                link.href = github;
-                link.textContent = "GitHub ↗";
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                links.appendChild(link);
-            }
-
-            if (demo) {
-                const link = document.createElement("a");
-                link.href = demo;
-                link.textContent = "Live Demo ↗";
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                links.appendChild(link);
-            }
-
-            content.appendChild(links);
-            card.appendChild(content);
-
-            return card;
-        }
-
-        function loadPublicProjects(projects) {
-            const container = getElement("public-projects");
-            container.replaceChildren();
-
-            if (!projects.length) {
-                const empty = document.createElement("p");
-                empty.className = "empty-projects";
-                empty.textContent = "Projects will be showcased here soon.";
-                container.appendChild(empty);
-                return;
-            }
-
-            projects.forEach(project => {
-                container.appendChild(createProjectElement(project));
-            });
-
-            observeRevealElements(container.querySelectorAll(".reveal"));
-        }
-
-        // CONTACT FORM (Web3Forms)
-        const WEB3FORMS_KEY = "d57a1e9f-ffdf-4fa9-a585-ccb385a36851";
-
-        getElement("contact-form").addEventListener("submit", async function (event) {
-            event.preventDefault();
-
-            const contactStatus = getElement("contact-status");
-            const submitButton = this.querySelector('button[type="submit"]');
-
-            const name = getElement("name").value.trim();
-            const senderEmail = getElement("email").value.trim();
-            const message = getElement("message").value.trim();
-
-            if (!name || !senderEmail || !message) {
-                contactStatus.textContent = "Please complete all fields.";
-                return;
-            }
-
-            if (!isValidEmail(senderEmail)) {
-                contactStatus.textContent = "Please enter a valid email.";
-                return;
-            }
-
-            submitButton.disabled = true;
-            contactStatus.textContent = "Sending your message...";
-
-            try {
-                const response = await fetch("https://api.web3forms.com/submit", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify({
-                        access_key: WEB3FORMS_KEY,
-                        subject: "New message from your portfolio",
-                        from_name: "Portfolio Website",
-                        name: name,
-                        email: senderEmail,
-                        message: message
-                    })
-                });
-
-                const result = await response.json();
-
-                if (response.ok && result.success) {
-                    contactStatus.textContent =
-                        "Thank you! Your message has been sent.";
-                    this.reset();
-                } else {
-                    contactStatus.textContent =
-                        "Message could not be sent. Please try again later.";
-                }
-            } catch (error) {
-                console.error("Contact form error:", error);
-                contactStatus.textContent =
-                    "Network error. Please try again later.";
-            } finally {
-                submitButton.disabled = false;
-            }
-        });
-
-        // TYPING EFFECT
-        const typingText = getElement("typing-text");
-
-        const words = [
-            "BCA Student",
-            "Web Developer",
-            "Learning Full Stack Development"
-        ];
-
-        let wordIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-
-        function typeEffect() {
-            const currentWord = words[wordIndex];
-
-            charIndex += isDeleting ? -1 : 1;
-            typingText.textContent = currentWord.substring(0, charIndex);
-
-            let speed = isDeleting ? 45 : 90;
-
-            if (!isDeleting && charIndex === currentWord.length) {
-                speed = 1500;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                speed = 400;
-            }
-
-            setTimeout(typeEffect, speed);
-        }
-
-        // SCROLL REVEAL
-        let revealObserver = null;
-
-        function observeRevealElements(elements) {
-            if (
-                !("IntersectionObserver" in window) ||
-                window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ) {
-                elements.forEach(element => element.classList.add("active"));
-                return;
-            }
-
-            if (!revealObserver) {
-                revealObserver = new IntersectionObserver(entries => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("active");
-                            revealObserver.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12 });
-            }
-
-            elements.forEach(element => revealObserver.observe(element));
-        }
-
-        // INITIALIZE
-        observeRevealElements(
-            document.querySelectorAll(
-                "main > section, .hero-content, .navbar, .footer"
-            )
-        );
-
-        typeEffect();
-        loadPublicData();
-    </script>
-
-    <!-- GoatCounter Analytics -->
-    <script
-        data-goatcounter="https://rohitjangir.goatcounter.com/count"
-        async
-        src="//gc.zgo.at/count.js">
-    </script>
-
-    <!-- Vehicle and visual FX -->
-    <script src="fx.js" defer></script>
-
+<nav class="navbar">
+  <a href="#top" class="logo" id="nav-site-title">PORTFOLIO</a>
+  <div class="nav-links">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#garage">Interests</a>
+    <a href="#certs">Certs</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <img id="profile-photo" src="profile.jpg" alt="Profile photo">
+  <div class="hero-text">
+    <p class="tag">&gt; whoami</p>
+    <h1 id="site-title">MY PORTFOLIO</h1>
+    <h2>Hello, I'm <span id="profile-name">a BCA Student</span></h2>
+    <h3 class="typing"><span id="typing-text"></span><i>|</i></h3>
+    <p id="hero-about">Loading...</p>
+    <div class="cta">
+      <a class="btn" href="#projects">View Projects</a>
+      <a class="btn alt" href="#contact">Contact Me</a>
+      <a class="btn alt" href="https://github.com/rohitjangir2004" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>BIKES</span><span>CARS</span><span>CODE</span><span>HACKING</span><span>MOUNTAINS</span><span>BEACHES</span><span>ROAD TRIPS</span>
+  <span>BIKES</span><span>CARS</span><span>CODE</span><span>HACKING</span><span>MOUNTAINS</span><span>BEACHES</span><span>ROAD TRIPS</span>
+</div></div>
+
+<main>
+  <section class="card s4"><h2 id="about">About Me</h2><p id="about-text">Loading...</p></section>
+  <section class="card s2"><h2 id="skills">Skills</h2><p id="skills-text">Loading...</p></section>
+  <section class="card s2"><h2>Education</h2><p id="education-text">Loading...</p></section>
+
+  <section class="card s4" id="garage"><h2>Interests</h2>
+    <div class="chips">
+      <button class="chip" data-t="Bikes: chai highway ho ya ghaat, sab chalega 🏍️">🏍️ Bikes</button>
+      <button class="chip" data-t="Cars: performance aur engineering ka mix 🏎️">🏎️ Cars</button>
+      <button class="chip" data-t="Tech: code se ideas ko reality banana 💻">💻 Tech</button>
+      <button class="chip" data-t="Hacking: security aur curiosity, sirf ethical 🔐">🔐 Hacking</button>
+      <button class="chip" data-t="Mountains: adventure ka asli maza ⛰️">⛰️ Mountains</button>
+      <button class="chip" data-t="Beaches: reset button 🏖️">🏖️ Beaches</button>
+    </div>
+    <p id="chip-text" class="hint">Kisi bhi chip par click karo 👆</p>
+  </section>
+
+  <section class="card s6" id="certs"><h2>Certifications</h2>
+    <ul id="certificates-list">
+      <li>Full Stack Web Development</li><li>Software Development Foundations</li>
+      <li>Software Engineering Practices</li><li>Information Technology Foundations</li>
+      <li>Web Services Fundamentals</li>
+    </ul>
+  </section>
+
+  <section class="card s6"><h2 id="projects">Projects</h2>
+    <div id="public-projects" class="projects"><p>Loading projects...</p></div>
+  </section>
+
+  <section class="card s2"><h2>Links</h2>
+    <div class="cta">
+      <a class="btn" href="https://github.com/rohitjangir2004" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/rohit-kumar-jangir-383549395/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="card s4"><h2 id="contact">Contact</h2>
+    <p id="contact-email-display" class="mail"></p>
+    <form id="contact-form">
+      <label for="name">Name</label>
+      <input type="text" id="name" maxlength="100" placeholder="Your name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" maxlength="254" placeholder="Your email" required>
+      <label for="message">Message</label>
+      <textarea id="message" maxlength="2000" placeholder="Write your message" required></textarea>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+    <p id="contact-status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <h3 id="footer-site-title">MY PORTFOLIO</h3>
+  <p id="footer-tagline">Designed and developed by me.</p>
+  <a href="#top">Back to Top ↑</a>
+  <p class="copy">© 2026 <span id="footer-copyright-title">My Portfolio</span>. All Rights Reserved.</p>
+</footer>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+  <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const KEY = "d57a1e9f-ffdf-4fa9-a585-ccb385a36851";
+const okEmail = (v) => typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+const url = (v, base) => { try { const u = new URL(v, base); return ["https:", "http:"].includes(u.protocol) ? u.href : null; } catch { return null; } };
+
+/* lightbox */
+const lb = $("lightbox");
+function openLb(src, cap) { $("lb-img").src = src; $("lb-img").alt = cap || ""; $("lb-cap").textContent = cap || ""; lb.hidden = false; document.body.style.overflow = "hidden"; }
+function closeLb() { lb.hidden = true; $("lb-img").removeAttribute("src"); document.body.style.overflow = ""; }
+lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+$("lb-close").addEventListener("click", closeLb);
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+$("profile-photo").addEventListener("click", function () { openLb(this.src, $("profile-name").textContent); });
+
+/* interest chips */
+document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach((x) => x.classList.remove("on"));
+  c.classList.add("on"); $("chip-text").textContent = c.dataset.t;
+}));
+
+/* certificates */
+function certs(list) {
+  if (!list.length) return;
+  const ul = $("certificates-list"); ul.replaceChildren();
+  list.forEach((c) => {
+    const li = document.createElement("li");
+    const img = url(c.image, location.href), link = url(c.link);
+    const el = document.createElement(img ? "button" : link ? "a" : "span");
+    el.className = "cert";
+    if (img) { el.type = "button"; el.onclick = () => openLb(img, c.title + (c.issuer ? " — " + c.issuer : "")); }
+    else if (link) { el.href = link; el.target = "_blank"; el.rel = "noopener noreferrer"; }
+    const t = document.createElement("b"); t.textContent = c.title || "Certificate"; el.append(t);
+    if (c.issuer) { const m = document.createElement("small"); m.textContent = c.issuer; el.append(m); }
+    if (img || link) { const h = document.createElement("em"); h.textContent = img ? "View certificate" : "Open ↗"; el.append(h); }
+    li.append(el); ul.append(li);
+  });
+}
+
+/* projects */
+function projects(list) {
+  const box = $("public-projects"); box.replaceChildren();
+  if (!list.length) { box.textContent = "Projects will be showcased here soon."; return; }
+  list.forEach((p) => {
+    const card = document.createElement("article"); card.className = "proj";
+    const src = url(p.image, location.href);
+    if (src) { const im = document.createElement("img"); im.src = src; im.alt = p.title || "Project"; im.loading = "lazy"; im.onclick = () => openLb(src, p.title); im.onerror = () => im.remove(); card.append(im); }
+    const d = document.createElement("div"); d.className = "proj-body";
+    const h = document.createElement("h3"); h.textContent = p.title || "Untitled";
+    const t = document.createElement("p"); t.textContent = p.description || "";
+    const k = document.createElement("p"); k.className = "tech"; k.textContent = p.technologies ? "Tech: " + p.technologies : "";
+    d.append(h, t, k);
+    [[p.githubUrl, "GitHub ↗"], [p.liveDemoUrl, "Live Demo ↗"]].forEach(([u, label]) => {
+      const safe = url(u); if (!safe) return;
+      const a = document.createElement("a"); a.className = "btn sm"; a.href = safe; a.textContent = label; a.target = "_blank"; a.rel = "noopener noreferrer"; d.append(a);
+    });
+    card.append(d); box.append(card);
+  });
+}
+
+/* data */
+(async function () {
+  try {
+    const r = await fetch("./public-data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json(), s = d.settings || {}, p = d.profile || {};
+    const title = s.title || "My Portfolio";
+    document.title = title;
+    ["site-title", "nav-site-title", "footer-site-title", "footer-copyright-title"].forEach((i) => $(i).textContent = title);
+    $("footer-tagline").textContent = s.tagline || "Designed and developed by me.";
+    $("hero-about").textContent = s.about || "";
+    $("about-text").textContent = p.about || "";
+    $("profile-name").textContent = p.name || "a BCA Student";
+    $("skills-text").textContent = p.skills || "";
+    $("education-text").textContent = p.education || "";
+    $("contact-email-display").textContent = okEmail(s.contactEmail) ? "✉ " + s.contactEmail : "";
+    certs(Array.isArray(d.certificates) ? d.certificates : []);
+    projects(Array.isArray(d.projects) ? d.projects : []);
+  } catch (e) {
+    console.error(e);
+    $("public-projects").textContent = "Portfolio information is temporarily unavailable.";
+    $("hero-about").textContent = "Portfolio information is temporarily unavailable.";
+  }
+})();
+
+/* contact form */
+$("contact-form").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const st = $("contact-status"), btn = this.querySelector("button");
+  const name = $("name").value.trim(), email = $("email").value.trim(), message = $("message").value.trim();
+  if (!name || !message || !okEmail(email)) { st.textContent = "Please fill all fields with a valid email."; return; }
+  btn.disabled = true; st.textContent = "Sending...";
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: KEY, subject: "New message from your portfolio", from_name: "Portfolio Website", name, email, message })
+    });
+    const j = await r.json();
+    if (r.ok && j.success) { st.textContent = "Thank you! Your message has been sent."; this.reset(); }
+    else st.textContent = "Message could not be sent. Please try again later.";
+  } catch { st.textContent = "Network error. Please try again later."; }
+  btn.disabled = false;
+});
+
+/* typing */
+const words = ["BCA Student", "Web Developer", "Bike & Car Enthusiast", "Learning Ethical Hacking"];
+let w = 0, c = 0, del = false;
+(function type() {
+  const word = words[w]; c += del ? -1 : 1;
+  $("typing-text").textContent = word.slice(0, c);
+  let ms = del ? 40 : 85;
+  if (!del && c === word.length) { ms = 1400; del = true; }
+  else if (del && c === 0) { del = false; w = (w + 1) % words.length; ms = 350; }
+  setTimeout(type, ms);
+})();
+
+/* scroll reveal */
+const io = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ? new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.1 }) : null;
+document.querySelectorAll(".card, .footer").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+</script>
+<script data-goatcounter="https://rohitjangir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
