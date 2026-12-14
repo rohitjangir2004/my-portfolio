@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,8 +13,12 @@
 <nav class="navbar">
   <a href="#top" class="logo" id="nav-site-title">PORTFOLIO</a>
   <div class="nav-links">
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="#garage">Interests</a>
-    <a href="#certs">Certs</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#garage">Interests</a>
+    <a href="#certs">Certs</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -33,17 +38,31 @@
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div>
-  <span>BIKES</span><span>CARS</span><span>CODE</span><span>HACKING</span><span>MOUNTAINS</span><span>BEACHES</span><span>ROAD TRIPS</span>
-  <span>BIKES</span><span>CARS</span><span>CODE</span><span>HACKING</span><span>MOUNTAINS</span><span>BEACHES</span><span>ROAD TRIPS</span>
-</div></div>
+<div class="ticker" aria-hidden="true">
+  <div>
+    <span>BIKES</span><span>CARS</span><span>CODE</span><span>HACKING</span><span>MOUNTAINS</span><span>BEACHES</span><span>ROAD TRIPS</span>
+    <span>BIKES</span><span>CARS</span><span>CODE</span><span>HACKING</span><span>MOUNTAINS</span><span>BEACHES</span><span>ROAD TRIPS</span>
+  </div>
+</div>
 
 <main>
-  <section class="card s4"><h2 id="about">About Me</h2><p id="about-text">Loading...</p></section>
-  <section class="card s2"><h2 id="skills">Skills</h2><p id="skills-text">Loading...</p></section>
-  <section class="card s2"><h2>Education</h2><p id="education-text">Loading...</p></section>
+  <section class="card s4">
+    <h2 id="about">About Me</h2>
+    <p id="about-text">Loading...</p>
+  </section>
 
-  <section class="card s4" id="garage"><h2>Interests</h2>
+  <section class="card s2">
+    <h2 id="skills">Skills</h2>
+    <p id="skills-text">Loading...</p>
+  </section>
+
+  <section class="card s2">
+    <h2>Education</h2>
+    <p id="education-text">Loading...</p>
+  </section>
+
+  <section class="card s4" id="garage">
+    <h2>Interests</h2>
     <div class="chips">
       <button class="chip" data-t="Bikes: chai highway ho ya ghaat, sab chalega 🏍️">🏍️ Bikes</button>
       <button class="chip" data-t="Cars: performance aur engineering ka mix 🏎️">🏎️ Cars</button>
@@ -55,26 +74,31 @@
     <p id="chip-text" class="hint">Kisi bhi chip par click karo 👆</p>
   </section>
 
-  <section class="card s6" id="certs"><h2>Certifications</h2>
+  <section class="card s6" id="certs">
+    <h2>Certifications</h2>
     <ul id="certificates-list">
-      <li>Full Stack Web Development</li><li>Software Development Foundations</li>
-      <li>Software Engineering Practices</li><li>Information Technology Foundations</li>
-      <li>Web Services Fundamentals</li>
+      <li>Loading certificates...</li>
     </ul>
+    <p id="certificates-status" class="hint" role="status"></p>
   </section>
 
-  <section class="card s6"><h2 id="projects">Projects</h2>
-    <div id="public-projects" class="projects"><p>Loading projects...</p></div>
+  <section class="card s6">
+    <h2 id="projects">Projects</h2>
+    <div id="public-projects" class="projects">
+      <p>Loading projects...</p>
+    </div>
   </section>
 
-  <section class="card s2"><h2>Links</h2>
+  <section class="card s2">
+    <h2>Links</h2>
     <div class="cta">
       <a class="btn" href="https://github.com/rohitjangir2004" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a class="btn alt" href="https://www.linkedin.com/in/rohit-kumar-jangir-383549395/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </section>
 
-  <section class="card s4"><h2 id="contact">Contact</h2>
+  <section class="card s4">
+    <h2 id="contact">Contact</h2>
     <p id="contact-email-display" class="mail"></p>
     <form id="contact-form">
       <label for="name">Name</label>
@@ -106,23 +130,61 @@
 </div>
 
 <script>
-const $ = (id) => document.getElementById(id);
-const KEY = "d57a1e9f-ffdf-4fa9-a585-ccb385a36851";
-const okEmail = (v) => typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
-const url = (v, base) => { try { const u = new URL(v, base); return ["https:", "http:"].includes(u.protocol) ? u.href : null; } catch { return null; } };
+"use strict";
 
-/* lightbox (photo + video) */
+const $ = (id) => document.getElementById(id);
+
+const KEY = "d57a1e9f-ffdf-4fa9-a585-ccb385a36851";
+
+const REPO_BASE =
+  "https://rohitjangir2004.github.io/my-portfolio/";
+
+const CERTIFICATES_URL =
+  REPO_BASE + "data/certificates.json";
+
+const okEmail = (v) =>
+  typeof v === "string" &&
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+function url(v, base = location.href) {
+  try {
+    const u = new URL(v, base);
+    return ["https:", "http:"].includes(u.protocol)
+      ? u.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/* LIGHTBOX */
+
 const lb = $("lightbox");
+
 function openLb(src, cap, type) {
   const isVideo = type === "video";
-  $("lb-img").hidden = isVideo;
+  const isPDF = type === "pdf";
+
+  $("lb-img").hidden = isVideo || isPDF;
   $("lb-video").hidden = !isVideo;
-  if (isVideo) { $("lb-video").src = src; $("lb-video").play().catch(() => {}); }
-  else { $("lb-img").src = src; $("lb-img").alt = cap || ""; }
+
+  if (isVideo) {
+    $("lb-video").src = src;
+    $("lb-video").play().catch(() => {});
+  } else if (!isPDF) {
+    $("lb-img").src = src;
+    $("lb-img").alt = cap || "";
+  }
+
   $("lb-cap").textContent = cap || "";
   lb.hidden = false;
   document.body.style.overflow = "hidden";
+
+  if (isPDF) {
+    window.open(src, "_blank", "noopener,noreferrer");
+  }
 }
+
 function closeLb() {
   $("lb-video").pause();
   $("lb-video").removeAttribute("src");
@@ -130,125 +192,390 @@ function closeLb() {
   lb.hidden = true;
   document.body.style.overflow = "";
 }
-lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+
+lb.addEventListener("click", (e) => {
+  if (e.target === lb) closeLb();
+});
+
 $("lb-close").addEventListener("click", closeLb);
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
-$("profile-photo").addEventListener("click", function () { openLb(this.src, $("profile-name").textContent, "image"); });
 
-/* interest chips */
-document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
-  document.querySelectorAll(".chip").forEach((x) => x.classList.remove("on"));
-  c.classList.add("on"); $("chip-text").textContent = c.dataset.t;
-}));
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !lb.hidden) closeLb();
+});
 
-/* certificates */
-function certs(list) {
-  if (!list.length) return;
-  const ul = $("certificates-list"); ul.replaceChildren();
-  list.forEach((c) => {
-    const li = document.createElement("li");
-    const media = url(c.image, location.href), link = url(c.link);
-    const el = document.createElement(media ? "button" : link ? "a" : "span");
-    el.className = "cert";
-    if (media) {
-      el.type = "button";
-      el.onclick = () => openLb(media, c.title + (c.issuer ? " — " + c.issuer : ""), c.type);
-    } else if (link) {
-      el.href = link; el.target = "_blank"; el.rel = "noopener noreferrer";
-    }
-    const t = document.createElement("b"); t.textContent = c.title || "Certificate"; el.append(t);
-    if (c.issuer) { const m = document.createElement("small"); m.textContent = c.issuer; el.append(m); }
-    if (media || link) {
-      const h = document.createElement("em");
-      h.textContent = media ? (c.type === "video" ? "▶ Watch video" : "View certificate") : "Open ↗";
-      el.append(h);
-    }
-    li.append(el); ul.append(li);
-  });
-}
+$("profile-photo").addEventListener("click", function () {
+  openLb(this.src, $("profile-name").textContent, "image");
+});
 
-/* projects */
-function projects(list) {
-  const box = $("public-projects"); box.replaceChildren();
-  if (!list.length) { box.textContent = "Projects will be showcased here soon."; return; }
-  list.forEach((p) => {
-    const card = document.createElement("article"); card.className = "proj";
-    const src = url(p.image, location.href);
-    if (src) { const im = document.createElement("img"); im.src = src; im.alt = p.title || "Project"; im.loading = "lazy"; im.onclick = () => openLb(src, p.title, "image"); im.onerror = () => im.remove(); card.append(im); }
-    const d = document.createElement("div"); d.className = "proj-body";
-    const h = document.createElement("h3"); h.textContent = p.title || "Untitled";
-    const t = document.createElement("p"); t.textContent = p.description || "";
-    const k = document.createElement("p"); k.className = "tech"; k.textContent = p.technologies ? "Tech: " + p.technologies : "";
-    d.append(h, t, k);
-    [[p.githubUrl, "GitHub ↗"], [p.liveDemoUrl, "Live Demo ↗"]].forEach(([u, label]) => {
-      const safe = url(u); if (!safe) return;
-      const a = document.createElement("a"); a.className = "btn sm"; a.href = safe; a.textContent = label; a.target = "_blank"; a.rel = "noopener noreferrer"; d.append(a);
+/* INTEREST CHIPS */
+
+document.querySelectorAll(".chip").forEach((c) => {
+  c.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach((x) => {
+      x.classList.remove("on");
     });
-    card.append(d); box.append(card);
+
+    c.classList.add("on");
+    $("chip-text").textContent = c.dataset.t;
+  });
+});
+
+/* CERTIFICATES */
+
+function certificates(list) {
+  const ul = $("certificates-list");
+  const status = $("certificates-status");
+
+  ul.replaceChildren();
+
+  if (!Array.isArray(list) || list.length === 0) {
+    ul.textContent = "No certificates available yet.";
+    return;
+  }
+
+  list.forEach((c) => {
+    if (!c || typeof c !== "object") return;
+
+    const li = document.createElement("li");
+    const media = url(c.mediaUrl, REPO_BASE);
+    const credential = url(c.credentialUrl);
+
+    const title = document.createElement("b");
+    title.textContent = c.title || "Certificate";
+
+    const issuer = document.createElement("small");
+    issuer.textContent = c.issuer || "";
+
+    const date = document.createElement("small");
+    date.textContent = c.date || "";
+
+    const actions = document.createElement("div");
+    actions.className = "cta";
+
+    if (media) {
+      const view = document.createElement("a");
+      view.className = "btn sm";
+      view.href = media;
+      view.target = "_blank";
+      view.rel = "noopener noreferrer";
+      view.textContent = "View Certificate ↗";
+      actions.append(view);
+
+      const ext = media.split("?")[0].split(".").pop().toLowerCase();
+
+      if (["jpg", "jpeg", "png", "webp"].includes(ext)) {
+        const preview = document.createElement("button");
+        preview.type = "button";
+        preview.className = "btn alt sm";
+        preview.textContent = "Preview";
+        preview.addEventListener("click", () => {
+          openLb(media, c.title || "Certificate", "image");
+        });
+        actions.append(preview);
+      }
+    }
+
+    if (credential) {
+      const verify = document.createElement("a");
+      verify.className = "btn alt sm";
+      verify.href = credential;
+      verify.target = "_blank";
+      verify.rel = "noopener noreferrer";
+      verify.textContent = "Credential Link ↗";
+      actions.append(verify);
+    }
+
+    const details = document.createElement("div");
+    details.className = "proj-body";
+    details.append(title);
+
+    if (issuer.textContent) details.append(issuer);
+    if (date.textContent) details.append(date);
+    if (actions.children.length) details.append(actions);
+
+    li.append(details);
+    ul.append(li);
+  });
+
+  status.textContent = list.length + " certificate(s) available.";
+}
+
+/* LOAD CERTIFICATES DIRECTLY FROM PUBLIC GITHUB REPOSITORY */
+
+async function loadCertificates() {
+  const status = $("certificates-status");
+  const ul = $("certificates-list");
+
+  try {
+    const response = await fetch(
+      CERTIFICATES_URL + "?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("GitHub returned " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("Invalid certificate data.");
+    }
+
+    certificates(data);
+
+  } catch (error) {
+    console.error("Certificate loading error:", error);
+
+    ul.textContent = "Certificates are temporarily unavailable.";
+    status.textContent =
+      "Please check again after the GitHub Pages update.";
+  }
+}
+
+/* PROJECTS */
+
+function projects(list) {
+  const box = $("public-projects");
+  box.replaceChildren();
+
+  if (!list.length) {
+    box.textContent = "Projects will be showcased here soon.";
+    return;
+  }
+
+  list.forEach((p) => {
+    const card = document.createElement("article");
+    card.className = "proj";
+
+    const src = url(p.image);
+
+    if (src) {
+      const im = document.createElement("img");
+      im.src = src;
+      im.alt = p.title || "Project";
+      im.loading = "lazy";
+
+      im.onclick = () => openLb(src, p.title, "image");
+      im.onerror = () => im.remove();
+
+      card.append(im);
+    }
+
+    const d = document.createElement("div");
+    d.className = "proj-body";
+
+    const h = document.createElement("h3");
+    h.textContent = p.title || "Untitled";
+
+    const t = document.createElement("p");
+    t.textContent = p.description || "";
+
+    const k = document.createElement("p");
+    k.className = "tech";
+    k.textContent = p.technologies
+      ? "Tech: " + p.technologies
+      : "";
+
+    d.append(h, t, k);
+
+    [
+      [p.githubUrl, "GitHub ↗"],
+      [p.liveDemoUrl, "Live Demo ↗"]
+    ].forEach(([u, label]) => {
+      const safe = url(u);
+      if (!safe) return;
+
+      const a = document.createElement("a");
+      a.className = "btn sm";
+      a.href = safe;
+      a.textContent = label;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      d.append(a);
+    });
+
+    card.append(d);
+    box.append(card);
   });
 }
 
-/* data */
+/* PUBLIC PORTFOLIO DATA */
+
 (async function () {
   try {
-    const r = await fetch("./public-data.json?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetch(
+      "./public-data.json?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
     if (!r.ok) throw new Error(r.status);
-    const d = await r.json(), s = d.settings || {}, p = d.profile || {};
+
+    const d = await r.json();
+    const s = d.settings || {};
+    const p = d.profile || {};
+
     const title = s.title || "My Portfolio";
+
     document.title = title;
-    ["site-title", "nav-site-title", "footer-site-title", "footer-copyright-title"].forEach((i) => $(i).textContent = title);
-    $("footer-tagline").textContent = s.tagline || "Designed and developed by me.";
+
+    [
+      "site-title",
+      "nav-site-title",
+      "footer-site-title",
+      "footer-copyright-title"
+    ].forEach((i) => {
+      $(i).textContent = title;
+    });
+
+    $("footer-tagline").textContent =
+      s.tagline || "Designed and developed by me.";
+
     $("hero-about").textContent = s.about || "";
     $("about-text").textContent = p.about || "";
     $("profile-name").textContent = p.name || "a BCA Student";
     $("skills-text").textContent = p.skills || "";
     $("education-text").textContent = p.education || "";
-    $("contact-email-display").textContent = okEmail(s.contactEmail) ? "✉ " + s.contactEmail : "";
-    certs(Array.isArray(d.certificates) ? d.certificates : []);
+
+    $("contact-email-display").textContent =
+      okEmail(s.contactEmail) ? "✉ " + s.contactEmail : "";
+
     projects(Array.isArray(d.projects) ? d.projects : []);
+
   } catch (e) {
-    console.error(e);
-    $("public-projects").textContent = "Portfolio information is temporarily unavailable.";
-    $("hero-about").textContent = "Portfolio information is temporarily unavailable.";
+    console.error("Portfolio data error:", e);
+
+    $("public-projects").textContent =
+      "Portfolio information is temporarily unavailable.";
+
+    $("hero-about").textContent =
+      "Portfolio information is temporarily unavailable.";
   }
 })();
 
-/* contact form */
+/* CONTACT FORM */
+
 $("contact-form").addEventListener("submit", async function (e) {
   e.preventDefault();
-  const st = $("contact-status"), btn = this.querySelector("button");
-  const name = $("name").value.trim(), email = $("email").value.trim(), message = $("message").value.trim();
-  if (!name || !message || !okEmail(email)) { st.textContent = "Please fill all fields with a valid email."; return; }
-  btn.disabled = true; st.textContent = "Sending...";
+
+  const st = $("contact-status");
+  const btn = this.querySelector("button");
+
+  const name = $("name").value.trim();
+  const email = $("email").value.trim();
+  const message = $("message").value.trim();
+
+  if (!name || !message || !okEmail(email)) {
+    st.textContent = "Please fill all fields with a valid email.";
+    return;
+  }
+
+  btn.disabled = true;
+  st.textContent = "Sending...";
+
   try {
-    const r = await fetch("https://api.web3forms.com/submit", {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ access_key: KEY, subject: "New message from your portfolio", from_name: "Portfolio Website", name, email, message })
-    });
+    const r = await fetch(
+      "https://api.web3forms.com/submit",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          access_key: KEY,
+          subject: "New message from your portfolio",
+          from_name: "Portfolio Website",
+          name,
+          email,
+          message
+        })
+      }
+    );
+
     const j = await r.json();
-    if (r.ok && j.success) { st.textContent = "Thank you! Your message has been sent."; this.reset(); }
-    else st.textContent = "Message could not be sent. Please try again later.";
-  } catch { st.textContent = "Network error. Please try again later."; }
+
+    if (r.ok && j.success) {
+      st.textContent = "Thank you! Your message has been sent.";
+      this.reset();
+    } else {
+      st.textContent =
+        "Message could not be sent. Please try again later.";
+    }
+
+  } catch {
+    st.textContent = "Network error. Please try again later.";
+  }
+
   btn.disabled = false;
 });
 
-/* typing */
-const words = ["BCA Student", "Web Developer", "Bike & Car Enthusiast", "Learning Ethical Hacking"];
-let w = 0, c = 0, del = false;
+/* TYPING EFFECT */
+
+const words = [
+  "BCA Student",
+  "Web Developer",
+  "Bike & Car Enthusiast",
+  "Learning Ethical Hacking"
+];
+
+let w = 0;
+let c = 0;
+let del = false;
+
 (function type() {
-  const word = words[w]; c += del ? -1 : 1;
+  const word = words[w];
+
+  c += del ? -1 : 1;
+
   $("typing-text").textContent = word.slice(0, c);
+
   let ms = del ? 40 : 85;
-  if (!del && c === word.length) { ms = 1400; del = true; }
-  else if (del && c === 0) { del = false; w = (w + 1) % words.length; ms = 350; }
+
+  if (!del && c === word.length) {
+    ms = 1400;
+    del = true;
+  } else if (del && c === 0) {
+    del = false;
+    w = (w + 1) % words.length;
+    ms = 350;
+  }
+
   setTimeout(type, ms);
 })();
 
-/* scroll reveal */
-const io = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
-  ? new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.1 }) : null;
-document.querySelectorAll(".card, .footer").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+/* SCROLL REVEAL */
+
+const io =
+  "IntersectionObserver" in window &&
+  !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? new IntersectionObserver((en) => {
+        en.forEach((x) => {
+          if (x.isIntersecting) {
+            x.target.classList.add("in");
+            io.unobserve(x.target);
+          }
+        });
+      }, { threshold: 0.1 })
+    : null;
+
+document.querySelectorAll(".card, .footer").forEach((el) => {
+  if (io) io.observe(el);
+  else el.classList.add("in");
+});
+
+/* START CERTIFICATE LOADING */
+
+loadCertificates();
+
 </script>
-<script data-goatcounter="https://rohitjangir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script
+  data-goatcounter="https://rohitjangir.goatcounter.com/count"
+  async
+  src="//gc.zgo.at/count.js">
+</script>
+
 </body>
 </html>
