@@ -98,7 +98,11 @@
 
 <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
   <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
-  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <figure>
+    <img id="lb-img" alt="">
+    <video id="lb-video" controls playsinline hidden></video>
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
 </div>
 
 <script>
@@ -107,14 +111,29 @@ const KEY = "d57a1e9f-ffdf-4fa9-a585-ccb385a36851";
 const okEmail = (v) => typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 const url = (v, base) => { try { const u = new URL(v, base); return ["https:", "http:"].includes(u.protocol) ? u.href : null; } catch { return null; } };
 
-/* lightbox */
+/* lightbox (photo + video) */
 const lb = $("lightbox");
-function openLb(src, cap) { $("lb-img").src = src; $("lb-img").alt = cap || ""; $("lb-cap").textContent = cap || ""; lb.hidden = false; document.body.style.overflow = "hidden"; }
-function closeLb() { lb.hidden = true; $("lb-img").removeAttribute("src"); document.body.style.overflow = ""; }
+function openLb(src, cap, type) {
+  const isVideo = type === "video";
+  $("lb-img").hidden = isVideo;
+  $("lb-video").hidden = !isVideo;
+  if (isVideo) { $("lb-video").src = src; $("lb-video").play().catch(() => {}); }
+  else { $("lb-img").src = src; $("lb-img").alt = cap || ""; }
+  $("lb-cap").textContent = cap || "";
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeLb() {
+  $("lb-video").pause();
+  $("lb-video").removeAttribute("src");
+  $("lb-img").removeAttribute("src");
+  lb.hidden = true;
+  document.body.style.overflow = "";
+}
 lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
 $("lb-close").addEventListener("click", closeLb);
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
-$("profile-photo").addEventListener("click", function () { openLb(this.src, $("profile-name").textContent); });
+$("profile-photo").addEventListener("click", function () { openLb(this.src, $("profile-name").textContent, "image"); });
 
 /* interest chips */
 document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
@@ -128,14 +147,22 @@ function certs(list) {
   const ul = $("certificates-list"); ul.replaceChildren();
   list.forEach((c) => {
     const li = document.createElement("li");
-    const img = url(c.image, location.href), link = url(c.link);
-    const el = document.createElement(img ? "button" : link ? "a" : "span");
+    const media = url(c.image, location.href), link = url(c.link);
+    const el = document.createElement(media ? "button" : link ? "a" : "span");
     el.className = "cert";
-    if (img) { el.type = "button"; el.onclick = () => openLb(img, c.title + (c.issuer ? " — " + c.issuer : "")); }
-    else if (link) { el.href = link; el.target = "_blank"; el.rel = "noopener noreferrer"; }
+    if (media) {
+      el.type = "button";
+      el.onclick = () => openLb(media, c.title + (c.issuer ? " — " + c.issuer : ""), c.type);
+    } else if (link) {
+      el.href = link; el.target = "_blank"; el.rel = "noopener noreferrer";
+    }
     const t = document.createElement("b"); t.textContent = c.title || "Certificate"; el.append(t);
     if (c.issuer) { const m = document.createElement("small"); m.textContent = c.issuer; el.append(m); }
-    if (img || link) { const h = document.createElement("em"); h.textContent = img ? "View certificate" : "Open ↗"; el.append(h); }
+    if (media || link) {
+      const h = document.createElement("em");
+      h.textContent = media ? (c.type === "video" ? "▶ Watch video" : "View certificate") : "Open ↗";
+      el.append(h);
+    }
     li.append(el); ul.append(li);
   });
 }
@@ -147,7 +174,7 @@ function projects(list) {
   list.forEach((p) => {
     const card = document.createElement("article"); card.className = "proj";
     const src = url(p.image, location.href);
-    if (src) { const im = document.createElement("img"); im.src = src; im.alt = p.title || "Project"; im.loading = "lazy"; im.onclick = () => openLb(src, p.title); im.onerror = () => im.remove(); card.append(im); }
+    if (src) { const im = document.createElement("img"); im.src = src; im.alt = p.title || "Project"; im.loading = "lazy"; im.onclick = () => openLb(src, p.title, "image"); im.onerror = () => im.remove(); card.append(im); }
     const d = document.createElement("div"); d.className = "proj-body";
     const h = document.createElement("h3"); h.textContent = p.title || "Untitled";
     const t = document.createElement("p"); t.textContent = p.description || "";

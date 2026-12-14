@@ -111,3 +111,5 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offse
 
 @media(max-width:900px){main{grid-template-columns:1fr}.s2,.s4,.s6{grid-column:span 1}}
 @media(max-width:760px){.hero{flex-direction:column;text-align:center;padding-top:44px;gap:28px}.hero img{width:210px;height:240px}.hero-text>p:not(.tag){border:0;padding:0}.cta{justify-content:center}.navbar{border-radius:22px;justify-content:center}.nav-links{justify-content:center}}
+.lightbox video{max-width:92vw;max-height:78vh;border:2px solid var(--gold);border-radius:10px;background:#000}
+.lightbox video[hidden],.lightbox img[hidden]{display:none}
