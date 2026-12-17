@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +19,7 @@
     <a href="#garage">Interests</a>
     <a href="#certs">Certs</a>
     <a href="#projects">Projects</a>
+    <a href="#resume">Resume</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -88,6 +90,31 @@
     </div>
   </section>
 
+  <!-- RESUME SECTION -->
+  <section class="card s4" id="resume" hidden>
+    <h2>My Resume</h2>
+    <p>Explore my latest professional resume.</p>
+
+    <div class="cta">
+      <a
+        id="resume-open"
+        class="btn"
+        href="resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Open Resume ↗</a>
+
+      <a
+        id="resume-download"
+        class="btn alt"
+        href="resume.pdf"
+        download="Rohit-Kumar-Jangir-Resume.pdf"
+      >Download Resume ↓</a>
+    </div>
+
+    <p id="resume-status" class="hint" role="status"></p>
+  </section>
+
   <section class="card s2">
     <h2>Links</h2>
     <div class="cta">
@@ -140,6 +167,8 @@ const REPO_BASE =
 
 const CERTIFICATES_URL =
   REPO_BASE + "data/certificates.json";
+
+const RESUME_URL = REPO_BASE + "resume.pdf";
 
 const okEmail = (v) =>
   typeof v === "string" &&
@@ -217,6 +246,94 @@ document.querySelectorAll(".chip").forEach((c) => {
     c.classList.add("on");
     $("chip-text").textContent = c.dataset.t;
   });
+});
+
+/* RESUME AVAILABILITY */
+
+async function loadResume() {
+  const section = $("resume");
+  const openButton = $("resume-open");
+  const downloadButton = $("resume-download");
+  const status = $("resume-status");
+
+  try {
+    const response = await fetch(
+      RESUME_URL + "?t=" + Date.now(),
+      {
+        method: "HEAD",
+        cache: "no-store"
+      }
+    );
+
+    if (!response.ok) {
+      section.hidden = true;
+      return;
+    }
+
+    openButton.href = RESUME_URL;
+    downloadButton.href = RESUME_URL;
+
+    section.hidden = false;
+    status.textContent = "Latest resume is available.";
+
+  } catch (error) {
+    console.error("Resume loading error:", error);
+    section.hidden = true;
+  }
+}
+
+/* FORCE RESUME DOWNLOAD */
+
+$("resume-download").addEventListener("click", async function (e) {
+  e.preventDefault();
+
+  const btn = this;
+  const originalText = btn.textContent;
+  const status = $("resume-status");
+
+  try {
+    btn.textContent = "Downloading...";
+    btn.style.pointerEvents = "none";
+    btn.setAttribute("aria-disabled", "true");
+
+    const response = await fetch(
+      RESUME_URL + "?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Resume download failed: " + response.status);
+    }
+
+    const blob = await response.blob();
+
+    if (blob.size === 0) {
+      throw new Error("Downloaded file is empty.");
+    }
+
+    const blobUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = "Rohit-Kumar-Jangir-Resume.pdf";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+
+    status.textContent = "Resume download started.";
+
+  } catch (error) {
+    console.error("Resume download error:", error);
+    status.textContent =
+      "Download failed. Please open the resume and try again.";
+  } finally {
+    btn.textContent = originalText;
+    btn.style.pointerEvents = "";
+    btn.removeAttribute("aria-disabled");
+  }
 });
 
 /* CERTIFICATES */
@@ -299,7 +416,7 @@ function certificates(list) {
   status.textContent = list.length + " certificate(s) available.";
 }
 
-/* LOAD CERTIFICATES DIRECTLY FROM PUBLIC GITHUB REPOSITORY */
+/* LOAD CERTIFICATES */
 
 async function loadCertificates() {
   const status = $("certificates-status");
@@ -564,9 +681,10 @@ document.querySelectorAll(".card, .footer").forEach((el) => {
   else el.classList.add("in");
 });
 
-/* START CERTIFICATE LOADING */
+/* START LOADING */
 
 loadCertificates();
+loadResume();
 
 </script>
 
