@@ -25,5 +25,14 @@
     "mediaUrl": "https://rohitjangir2004.github.io/my-portfolio/media/documents/b3d98106-cf26-4aa7-8039-43707359d7e1.pdf",
     "credentialUrl": "https://www.theforage.com/simulations/red-bull/on-premise-sales-waza/completed",
     "createdAt": "2026-12-18T07:22:01.740Z"
+  },
+  {
+    "id": "2c308976-b318-4bf2-97e0-f7734c2c0ffb",
+    "title": "Off-Premise Sales",
+    "issuer": "Forage",
+    "date": "2026-01-18",
+    "mediaUrl": "https://rohitjangir2004.github.io/my-portfolio/media/documents/9d5d3e68-4637-455f-aac8-419bd3903ec0.pdf",
+    "credentialUrl": "https://www.theforage.com/simulations/red-bull/off-premise-sales-wob6/completed",
+    "createdAt": "2026-12-18T07:24:19.818Z"
   }
 ]
