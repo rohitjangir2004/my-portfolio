@@ -61,5 +61,14 @@
     "mediaUrl": "https://rohitjangir2004.github.io/my-portfolio/media/documents/eb8356ca-d924-46ff-a1a4-9a3e653801e3.pdf",
     "credentialUrl": "https://www.theforage.com/simulations/tata/data-analytics-t3zr/completed",
     "createdAt": "2026-12-18T07:33:34.817Z"
+  },
+  {
+    "id": "8f0a7e87-b71b-457e-8a2e-9c2fa2b922b2",
+    "title": "Software Engineering",
+    "issuer": "Forage",
+    "date": "2026-01-18",
+    "mediaUrl": "https://rohitjangir2004.github.io/my-portfolio/media/documents/403917fe-049a-488c-8343-8667bd572625.pdf",
+    "credentialUrl": "https://www.theforage.com/simulations/electronic-arts/software-engineering-awbf/completed",
+    "createdAt": "2026-12-18T07:35:24.047Z"
   }
 ]
