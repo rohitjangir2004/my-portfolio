@@ -1,150 +1,344 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06070b">
-<title>My Portfolio</title>
+<meta name="theme-color" content="#04090b">
+<meta name="description" content="Portfolio of Rohit Kumar Jangir, BCA student and web developer.">
+<title>Rohit Portfolio</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="assistant.css">
 </head>
+
 <body id="top">
 
 <nav class="navbar">
-  <a href="#top" class="logo" id="nav-site-title">PORTFOLIO</a>
-  <div class="nav-links">
+  <a href="#top" class="logo"><span class="code">&lt;/&gt;</span>MyPortfolio</a>
+
+  <button class="menu-toggle" id="menu-toggle" type="button"
+    aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <div class="nav-links" id="nav-links">
+    <a class="active" href="#top">Home</a>
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
-    <a href="#garage">Interests</a>
-    <a href="#certs">Certs</a>
     <a href="#projects">Projects</a>
-    <a href="#resume">Resume</a>
+    <a href="#certs">Certificates</a>
+    <a href="#resume" id="nav-resume" hidden>Resume</a>
     <a href="#contact">Contact</a>
   </div>
+
+  <a class="nav-cta" href="#contact">Hire Me ➤</a>
 </nav>
 
 <header class="hero">
-  <img id="profile-photo" src="profile.jpg" alt="Profile photo">
-  <div class="hero-text">
-    <h1 id="site-title">MY PORTFOLIO</h1>
-    <h2>Hello, I'm <span id="profile-name">a BCA Student</span></h2>
-    <h3 class="typing"><span id="typing-text"></span><i>|</i></h3>
-    <p id="hero-about">Loading...</p>
+  <div class="hero-left hud">
+    <div class="hello-row">
+      <span class="hello-pill">◎ Hello, I'm</span>
+      <i class="stripes" aria-hidden="true"></i>
+    </div>
+
+    <h1 class="hero-name" id="site-title">
+      <span id="profile-name">Rohit Kumar Jangir</span>
+    </h1>
+
+    <h3 class="typing">
+      <span class="code-ico">&lt;/&gt;</span>
+      <span id="typing-text"></span><i>|</i>
+    </h3>
+
+    <p id="hero-about">
+      Building modern, responsive and creative web experiences.
+    </p>
+
     <div class="cta">
-      <a class="btn" href="#projects">View Projects</a>
-      <a class="btn alt" href="#contact">Contact Me</a>
-      <a class="btn alt" href="https://github.com/rohitjangir2004" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="btn" href="#projects">🚀 View Projects →</a>
+      <a class="btn line cv-link" href="resume.pdf"
+        download="Rohit-Kumar-Jangir-Resume.pdf" hidden>⬇ Download Resume</a>
+      <a class="play-link" href="#overview"><span>▶</span> Explore Portfolio</a>
+    </div>
+  </div>
+
+  <div class="hero-right hud cyan">
+    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Interests gallery">
+      <figure class="slide art-1 active">
+        <img src="assets/slide-1.jpg" alt="Sport bike at night">
+        <figcaption><b>NINJA H2R</b><span>Born to ride.</span></figcaption>
+      </figure>
+
+      <figure class="slide art-2">
+        <img src="assets/slide-2.jpg" alt="Performance car at night">
+        <figcaption><b>AMG GT3</b><span>Pure performance.</span></figcaption>
+      </figure>
+
+      <figure class="slide art-3">
+        <img src="assets/slide-3.jpg" alt="Mountain road trip">
+        <figcaption><b>ROAD TRIPS</b><span>Ride. Explore. Repeat.</span></figcaption>
+      </figure>
+
+      <button class="slider-btn prev" type="button" aria-label="Previous slide">‹</button>
+      <button class="slider-btn next" type="button" aria-label="Next slide">›</button>
+
+      <div class="dots">
+        <button class="dot on" type="button" aria-label="Slide 1"></button>
+        <button class="dot" type="button" aria-label="Slide 2"></button>
+        <button class="dot" type="button" aria-label="Slide 3"></button>
+      </div>
     </div>
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true">
-  <div>
-    <span>BIKES</span><span>CARS</span><span>CODE</span><span>HACKING</span><span>MOUNTAINS</span><span>BEACHES</span><span>ROAD TRIPS</span>
-    <span>BIKES</span><span>CARS</span><span>CODE</span><span>HACKING</span><span>MOUNTAINS</span><span>BEACHES</span><span>ROAD TRIPS</span>
+<!-- INTERESTS TICKER -->
+<div class="ticker-bar" aria-label="My interests">
+  <div class="ticker-label">🔥 My Interests:</div>
+
+  <div class="ticker-view">
+    <div class="ticker-track" id="ticker-track">
+      <span>Coding</span>
+      <span>Web Development</span>
+      <span>Ethical Hacking</span>
+      <span>Bike Riding</span>
+      <span>Cars</span>
+      <span>Technology</span>
+      <span>Mountains</span>
+      <span>Beaches</span>
+      <span>Road Trips</span>
+      <span>Travel</span>
+      <span>Innovation</span>
+    </div>
   </div>
+
+  <div class="ticker-end" aria-hidden="true">»</div>
 </div>
 
-<main>
-  <section class="card s4">
-    <h2 id="about">About Me</h2>
+<section class="cards-row" id="overview">
+
+  <article class="mini-card hud reveal">
+    <h2 class="mc-title"><span class="mc-ico">👤</span> About Me</h2>
+    <p class="mc-text" id="card-about-text">Loading...</p>
+    <a class="mini-btn" href="#about">Learn More →</a>
+  </article>
+
+  <article class="mini-card hud cyan reveal">
+    <h2 class="mc-title"><span class="mc-ico">⚙</span> Skills</h2>
+    <div class="skill-bars" id="skill-bars"></div>
+    <a class="mini-btn c" href="#skills">Explore Skills →</a>
+  </article>
+
+  <article class="mini-card hud reveal">
+    <h2 class="mc-title"><span class="mc-ico">📁</span> Projects</h2>
+    <div class="mc-thumb" id="card-proj-thumb"><span>&lt;/&gt;</span></div>
+    <h3 class="mc-sub" id="card-proj-title">Projects</h3>
+    <p class="mc-text" id="card-proj-text">Loading...</p>
+    <a class="mini-btn" href="#projects">View Project →</a>
+  </article>
+
+  <article class="mini-card hud cyan reveal">
+    <h2 class="mc-title"><span class="mc-ico">🏆</span> Certificates</h2>
+    <div class="mc-thumb cert" id="card-cert-thumb"><span>🏅</span></div>
+    <p class="mc-text" id="card-cert-text">Loading...</p>
+    <a class="mini-btn c" href="#certs">View Certificate →</a>
+  </article>
+
+  <article class="mini-card hud reveal">
+    <h2 class="mc-title"><span class="mc-ico">📄</span> Resume</h2>
+    <div class="resume-art" aria-hidden="true"><b>RESUME</b></div>
+    <p class="mc-text" id="card-resume-note">Checking...</p>
+    <a class="mini-btn cv-link" href="resume.pdf"
+      download="Rohit-Kumar-Jangir-Resume.pdf" hidden>⬇ Download Resume</a>
+  </article>
+
+  <article class="mini-card hud cyan reveal">
+    <h2 class="mc-title"><span class="mc-ico">✉</span> Contact</h2>
+    <p class="mc-lead">Let's connect!</p>
+    <p class="mc-text">Feel free to reach out for collaborations.</p>
+    <div class="round-links">
+      <a href="https://github.com/rohitjangir2004" target="_blank"
+        rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/rohit-kumar-jangir-383549395/" target="_blank"
+        rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><b>in</b></a>
+      <a href="#contact" aria-label="Send a message" title="Send a message">✉</a>
+    </div>
+    <a class="mini-btn c" href="#contact">Get in Touch →</a>
+  </article>
+
+</section>
+
+<main class="content-wrap">
+
+  <section class="content-panel hud reveal about-panel" id="about">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">01 — WHO I AM</p>
+        <h2>ABOUT <span>ME</span></h2>
+      </div>
+      <span class="panel-icon">👤</span>
+    </div>
     <p id="about-text">Loading...</p>
+    <div class="about-tags">
+      <span>LEARNING</span><span>BUILDING</span><span>IMPROVING</span>
+    </div>
   </section>
 
-  <section class="card s2">
-    <h2 id="skills">Skills</h2>
-    <p id="skills-text">Loading...</p>
+  <section class="content-panel hud cyan reveal" id="skills">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">02 — MY TOOLKIT</p>
+        <h2>SKILLS</h2>
+      </div>
+      <span class="panel-icon">⚙</span>
+    </div>
+    <p id="skills-text" class="skills-description">Loading...</p>
+    <div class="skill-note">Always learning. Always improving.</div>
   </section>
 
-  <section class="card s2">
-    <h2>Education</h2>
+  <section class="content-panel hud reveal" id="education">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">03 — MY JOURNEY</p>
+        <h2>EDUCATION</h2>
+      </div>
+      <span class="panel-icon">🎓</span>
+    </div>
+    <h3 class="edu-title">Bachelor of Computer Applications</h3>
     <p id="education-text">Loading...</p>
   </section>
 
-  <section class="card s4" id="garage">
-    <h2>Interests</h2>
-    <div class="chips">
-      <button class="chip" data-t="Bikes: chai highway ho ya ghaat, sab chalega 🏍️">🏍️ Bikes</button>
-      <button class="chip" data-t="Cars: performance aur engineering ka mix 🏎️">🏎️ Cars</button>
-      <button class="chip" data-t="Tech: code se ideas ko reality banana 💻">💻 Tech</button>
-      <button class="chip" data-t="Hacking: security aur curiosity, sirf ethical 🔐">🔐 Hacking</button>
-      <button class="chip" data-t="Mountains: adventure ka asli maza ⛰️">⛰️ Mountains</button>
-      <button class="chip" data-t="Beaches: reset button 🏖️">🏖️ Beaches</button>
+  <section class="content-panel hud cyan reveal garage-panel" id="garage">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">04 — OUTSIDE THE CODE</p>
+        <h2>MY <span>INTERESTS</span></h2>
+      </div>
+      <span class="panel-icon">✦</span>
     </div>
-    <p id="chip-text" class="hint">Kisi bhi chip par click karo 👆</p>
+
+    <div class="chips">
+      <button class="chip" type="button" data-t="Bikes: performance, design and the thrill of two wheels.">🏍️ Bikes</button>
+      <button class="chip" type="button" data-t="Cars: performance, engineering and automotive design.">🏎️ Cars</button>
+      <button class="chip" type="button" data-t="Tech: exploring technology and building digital experiences.">💻 Tech</button>
+      <button class="chip" type="button" data-t="Ethical hacking: learning about cybersecurity responsibly.">🔐 Ethical Hacking</button>
+      <button class="chip" type="button" data-t="Mountains: nature, adventure and exploring new places.">⛰️ Mountains</button>
+      <button class="chip" type="button" data-t="Beaches: travel, new views and a change of pace.">🏖️ Beaches</button>
+      <button class="chip" type="button" data-t="Road trips: discovering new routes and destinations.">🛣️ Road Trips</button>
+    </div>
+
+    <p id="chip-text" class="hint" role="status">Select an interest to explore.</p>
   </section>
 
-  <section class="card s6" id="certs">
-    <h2>Certifications</h2>
+  <section class="content-panel hud reveal" id="projects">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">05 — BUILT WITH CURIOSITY</p>
+        <h2>FEATURED <span>PROJECTS</span></h2>
+      </div>
+      <span class="panel-icon">📁</span>
+    </div>
+
+    <div id="public-projects" class="projects">
+      <p>Loading projects...</p>
+    </div>
+  </section>
+
+  <section class="content-panel hud cyan reveal" id="certs">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">06 — LEARNING MILESTONES</p>
+        <h2>CERTIFI<span>CATES</span></h2>
+      </div>
+      <span class="panel-icon">🏆</span>
+    </div>
+
     <ul id="certificates-list">
       <li>Loading certificates...</li>
     </ul>
     <p id="certificates-status" class="hint" role="status"></p>
   </section>
 
-  <section class="card s6">
-    <h2 id="projects">Projects</h2>
-    <div id="public-projects" class="projects">
-      <p>Loading projects...</p>
+  <section class="content-panel hud reveal" id="resume" hidden>
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">07 — MY PROFILE</p>
+        <h2>MY <span>RESUME</span></h2>
+      </div>
+      <span class="panel-icon">📄</span>
     </div>
-  </section>
 
-  <!-- RESUME SECTION -->
-  <section class="card s4" id="resume" hidden>
-    <h2>My Resume</h2>
     <p>Explore my latest professional resume.</p>
 
     <div class="cta">
-      <a
-        id="resume-open"
-        class="btn"
-        href="resume.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Open Resume ↗</a>
-
-      <a
-        id="resume-download"
-        class="btn alt"
-        href="resume.pdf"
-        download="Rohit-Kumar-Jangir-Resume.pdf"
-      >Download Resume ↓</a>
+      <a id="resume-open" class="btn" href="resume.pdf"
+        target="_blank" rel="noopener noreferrer">Open Resume ↗</a>
+      <a id="resume-download" class="btn line" href="resume.pdf"
+        download="Rohit-Kumar-Jangir-Resume.pdf">⬇ Download Resume</a>
     </div>
 
     <p id="resume-status" class="hint" role="status"></p>
   </section>
 
-  <section class="card s2">
-    <h2>Links</h2>
+  <section class="content-panel hud cyan reveal">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">08 — FIND ME ONLINE</p>
+        <h2>CONNECT <span>WITH ME</span></h2>
+      </div>
+      <span class="panel-icon">↗</span>
+    </div>
+
     <div class="cta">
-      <a class="btn" href="https://github.com/rohitjangir2004" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn alt" href="https://www.linkedin.com/in/rohit-kumar-jangir-383549395/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn line" href="https://github.com/rohitjangir2004"
+        target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/rohit-kumar-jangir-383549395/"
+        target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
   </section>
 
-  <section class="card s4">
-    <h2 id="contact">Contact</h2>
+  <section class="content-panel hud reveal contact-panel" id="contact">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">09 — HAVE A PROJECT IN MIND?</p>
+        <h2>LET'S <span>CONNECT</span></h2>
+      </div>
+      <span class="panel-icon">➤</span>
+    </div>
+
     <p id="contact-email-display" class="mail"></p>
+
     <form id="contact-form">
-      <label for="name">Name</label>
-      <input type="text" id="name" maxlength="100" placeholder="Your name" required>
-      <label for="email">Email</label>
-      <input type="email" id="email" maxlength="254" placeholder="Your email" required>
-      <label for="message">Message</label>
-      <textarea id="message" maxlength="2000" placeholder="Write your message" required></textarea>
-      <button class="btn" type="submit">Send Message</button>
+      <div class="form-grid">
+        <label for="name">YOUR NAME
+          <input type="text" id="name" maxlength="100" placeholder="Enter your name" required>
+        </label>
+
+        <label for="email">YOUR EMAIL
+          <input type="email" id="email" maxlength="254" placeholder="Enter your email" required>
+        </label>
+      </div>
+
+      <label for="message">YOUR MESSAGE
+        <textarea id="message" maxlength="2000"
+          placeholder="Tell me what you have in mind..." required></textarea>
+      </label>
+
+      <button class="btn" type="submit">SEND MESSAGE ➤</button>
     </form>
+
     <p id="contact-status" role="status" aria-live="polite"></p>
   </section>
+
 </main>
 
 <footer class="footer">
-  <h3 id="footer-site-title">MY PORTFOLIO</h3>
-  <p id="footer-tagline">Designed and developed by me.</p>
-  <a href="#top">Back to Top ↑</a>
-  <p class="copy">© 2026 <span id="footer-copyright-title">My Portfolio</span>. All Rights Reserved.</p>
+  <p class="copy">
+    © 2026 <span id="footer-copyright-title">Rohit Kumar Jangir</span>.
+    All rights reserved. | Built with <span class="heart">♥</span> and passion.
+  </p>
+  <p id="footer-tagline" class="footer-tag">Designed and developed with curiosity.</p>
 </footer>
+
+<button id="to-top" type="button" aria-label="Back to top">↑</button>
 
 <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
   <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
@@ -159,47 +353,207 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
+const setText = (id, text) => {
+  const el = $(id);
+  if (el) el.textContent = text;
+};
 
 const KEY = "d57a1e9f-ffdf-4fa9-a585-ccb385a36851";
-
-const REPO_BASE =
-  "https://rohitjangir2004.github.io/my-portfolio/";
-
-const CERTIFICATES_URL =
-  REPO_BASE + "data/certificates.json";
-
+const REPO_BASE = "https://rohitjangir2004.github.io/my-portfolio/";
+const CERTIFICATES_URL = REPO_BASE + "data/certificates.json";
 const RESUME_URL = REPO_BASE + "resume.pdf";
 
+const SKILL_LEVELS = {
+  "HTML": 80,
+  "CSS": 75,
+  "JavaScript": 55,
+  "SQL": 70,
+  "C Programming": 65,
+  "C++": 60
+};
+
+const state = { projects: [], certs: [] };
+
 const okEmail = (v) =>
-  typeof v === "string" &&
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+  typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
 function url(v, base = location.href) {
   try {
     const u = new URL(v, base);
-    return ["https:", "http:"].includes(u.protocol)
-      ? u.href
-      : null;
+    return ["https:", "http:"].includes(u.protocol) ? u.href : null;
   } catch {
     return null;
   }
 }
 
-/* LIGHTBOX */
+const short = (text, max) => {
+  const t = String(text || "").replace(/\s+/g, " ").trim();
+  return t.length > max ? t.slice(0, max - 1).trimEnd() + "…" : t;
+};
 
+const titleCase = (s) =>
+  String(s || "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+
+const isImage = (u) =>
+  ["jpg", "jpeg", "png", "webp"].includes(
+    String(u || "").split("?")[0].split(".").pop().toLowerCase()
+  );
+
+function renderName(name) {
+  const box = $("profile-name");
+  const words = titleCase(name).split(" ").filter(Boolean);
+
+  box.replaceChildren();
+
+  const first = document.createElement("span");
+  first.className = "first";
+  first.textContent = words[0] || "";
+  box.append(first);
+
+  if (words.length > 1) {
+    const rest = document.createElement("span");
+    rest.className = "rest";
+    rest.textContent = " " + words.slice(1).join(" ");
+    box.append(rest);
+  }
+}
+
+renderName("Rohit Kumar Jangir");
+
+/* MOBILE NAV */
+const menuToggle = $("menu-toggle");
+const navLinks = $("nav-links");
+
+menuToggle.addEventListener("click", () => {
+  const opened = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(opened));
+});
+
+navLinks.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* ACTIVE NAV LINK + BACK TO TOP */
+const watched = ["about", "skills", "projects", "certs", "resume", "contact"];
+const toTop = $("to-top");
+
+function onScroll() {
+  let current = "top";
+  const line = 150;
+
+  watched.forEach((id) => {
+    const el = $(id);
+    if (el && !el.hidden && el.getBoundingClientRect().top <= line) current = id;
+  });
+
+  navLinks.querySelectorAll("a").forEach((a) => {
+    a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+  });
+
+  toTop.classList.toggle("show", scrollY > 500);
+}
+
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    onScroll();
+    ticking = false;
+  });
+}, { passive: true });
+
+toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+/* HERO SLIDER */
+(function slider() {
+  const root = $("slider");
+  const slides = [...root.querySelectorAll(".slide")];
+  const dots = [...root.querySelectorAll(".dot")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let index = 0;
+  let timer = null;
+
+  slides.forEach((slide) => {
+    const img = slide.querySelector("img");
+    if (!img) return;
+    img.addEventListener("error", () => slide.classList.add("noimg"));
+    if (img.complete && img.naturalWidth === 0) slide.classList.add("noimg");
+  });
+
+  function show(n) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("active", k === index));
+    dots.forEach((d, k) => d.classList.toggle("on", k === index));
+  }
+
+  function stop() {
+    clearInterval(timer);
+  }
+
+  function start() {
+    if (reduced) return;
+    stop();
+    timer = setInterval(() => show(index + 1), 6500);
+  }
+
+  root.querySelector(".prev").addEventListener("click", () => {
+    show(index - 1);
+    start();
+  });
+
+  root.querySelector(".next").addEventListener("click", () => {
+    show(index + 1);
+    start();
+  });
+
+  dots.forEach((dot, k) => dot.addEventListener("click", () => {
+    show(k);
+    start();
+  }));
+
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", start);
+
+  show(0);
+  start();
+})();
+
+/* INTERESTS TICKER: seamless continuous movement */
+(function ticker() {
+  const track = $("ticker-track");
+  if (!track || track.dataset.ready === "true") return;
+
+  const originalItems = [...track.children];
+  if (!originalItems.length) return;
+
+  for (let group = 0; group < 3; group++) {
+    originalItems.forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.append(clone);
+    });
+  }
+
+  track.dataset.ready = "true";
+})();
+
+/* LIGHTBOX */
 const lb = $("lightbox");
 
 function openLb(src, cap, type) {
   const isVideo = type === "video";
-  const isPDF = type === "pdf";
 
-  $("lb-img").hidden = isVideo || isPDF;
+  $("lb-img").hidden = isVideo;
   $("lb-video").hidden = !isVideo;
 
   if (isVideo) {
     $("lb-video").src = src;
     $("lb-video").play().catch(() => {});
-  } else if (!isPDF) {
+  } else {
     $("lb-img").src = src;
     $("lb-img").alt = cap || "";
   }
@@ -207,10 +561,6 @@ function openLb(src, cap, type) {
   $("lb-cap").textContent = cap || "";
   lb.hidden = false;
   document.body.style.overflow = "hidden";
-
-  if (isPDF) {
-    window.open(src, "_blank", "noopener,noreferrer");
-  }
 }
 
 function closeLb() {
@@ -231,117 +581,146 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !lb.hidden) closeLb();
 });
 
-$("profile-photo").addEventListener("click", function () {
-  openLb(this.src, $("profile-name").textContent, "image");
-});
-
 /* INTEREST CHIPS */
-
-document.querySelectorAll(".chip").forEach((c) => {
-  c.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach((x) => {
-      x.classList.remove("on");
-    });
-
-    c.classList.add("on");
-    $("chip-text").textContent = c.dataset.t;
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach((item) => item.classList.remove("on"));
+    chip.classList.add("on");
+    $("chip-text").textContent = chip.dataset.t;
   });
 });
 
-/* RESUME AVAILABILITY */
+/* SKILL BARS */
+function skillBars(skillsText) {
+  const box = $("skill-bars");
+  box.replaceChildren();
 
-async function loadResume() {
-  const section = $("resume");
-  const openButton = $("resume-open");
-  const downloadButton = $("resume-download");
-  const status = $("resume-status");
+  const names = String(skillsText || "")
+    .split(",")
+    .map((s) => s.replace(/\(.*?\)/g, "").trim())
+    .filter(Boolean);
 
-  try {
-    const response = await fetch(
-      RESUME_URL + "?t=" + Date.now(),
-      {
-        method: "HEAD",
-        cache: "no-store"
-      }
-    );
+  const rows = names.filter((n) => SKILL_LEVELS[n] !== undefined).slice(0, 6);
 
-    if (!response.ok) {
-      section.hidden = true;
-      return;
+  if (!rows.length) {
+    const p = document.createElement("p");
+    p.className = "mc-text";
+    p.textContent = names.slice(0, 6).join(" • ") || "Skills will be updated soon.";
+    box.append(p);
+    return;
+  }
+
+  rows.forEach((name) => {
+    const level = Math.max(0, Math.min(100, Number(SKILL_LEVELS[name]) || 0));
+
+    const row = document.createElement("div");
+    row.className = "sk-row";
+
+    const label = document.createElement("span");
+    label.className = "sk-name";
+    label.textContent = name;
+
+    const bar = document.createElement("span");
+    bar.className = "sk-bar";
+
+    const fill = document.createElement("i");
+    bar.append(fill);
+
+    const pct = document.createElement("span");
+    pct.className = "sk-pct";
+    pct.textContent = level + "%";
+
+    row.append(label, bar, pct);
+    box.append(row);
+
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      fill.style.width = level + "%";
+    }));
+  });
+}
+
+/* HOME CARDS */
+function updateCards() {
+  const project = state.projects[0];
+
+  if (project) {
+    setText("card-proj-title", project.title || "Project");
+    setText("card-proj-text", short(project.description, 95));
+
+    const src = url(project.image);
+
+    if (src) {
+      const thumb = $("card-proj-thumb");
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = project.title || "Project";
+      img.loading = "lazy";
+      img.addEventListener("error", () => img.remove());
+      thumb.replaceChildren(img);
     }
+  } else {
+    setText("card-proj-title", "Projects");
+    setText("card-proj-text", "Projects will be showcased here soon.");
+  }
 
-    openButton.href = RESUME_URL;
-    downloadButton.href = RESUME_URL;
+  const cert = state.certs.find((c) =>
+    c && url(c.mediaUrl, REPO_BASE) && isImage(c.mediaUrl)
+  );
 
-    section.hidden = false;
-    status.textContent = "Latest resume is available.";
+  if (state.certs.length) {
+    setText("card-cert-text",
+      state.certs.length + " certificate" + (state.certs.length > 1 ? "s" : "") + " earned.");
+  } else {
+    setText("card-cert-text", "Certificates will appear here soon.");
+  }
 
-  } catch (error) {
-    console.error("Resume loading error:", error);
-    section.hidden = true;
+  if (cert) {
+    const src = url(cert.mediaUrl, REPO_BASE);
+    const thumb = $("card-cert-thumb");
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = cert.title || "Certificate";
+    img.loading = "lazy";
+    img.addEventListener("error", () => img.remove());
+    img.addEventListener("click", () =>
+      openLb(src, cert.title || "Certificate", "image")
+    );
+    thumb.replaceChildren(img);
   }
 }
 
-/* FORCE RESUME DOWNLOAD */
-
-$("resume-download").addEventListener("click", async function (e) {
-  e.preventDefault();
-
-  const btn = this;
-  const originalText = btn.textContent;
-  const status = $("resume-status");
+/* RESUME */
+async function loadResume() {
+  let ok = false;
 
   try {
-    btn.textContent = "Downloading...";
-    btn.style.pointerEvents = "none";
-    btn.setAttribute("aria-disabled", "true");
-
-    const response = await fetch(
-      RESUME_URL + "?t=" + Date.now(),
-      { cache: "no-store" }
-    );
-
-    if (!response.ok) {
-      throw new Error("Resume download failed: " + response.status);
-    }
-
-    const blob = await response.blob();
-
-    if (blob.size === 0) {
-      throw new Error("Downloaded file is empty.");
-    }
-
-    const blobUrl = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = blobUrl;
-    link.download = "Rohit-Kumar-Jangir-Resume.pdf";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
-
-    status.textContent = "Resume download started.";
-
+    const response = await fetch(RESUME_URL + "?t=" + Date.now(), {
+      method: "HEAD",
+      cache: "no-store"
+    });
+    ok = response.ok;
   } catch (error) {
-    console.error("Resume download error:", error);
-    status.textContent =
-      "Download failed. Please open the resume and try again.";
-  } finally {
-    btn.textContent = originalText;
-    btn.style.pointerEvents = "";
-    btn.removeAttribute("aria-disabled");
+    console.error("Resume loading error:", error);
   }
-});
+
+  document.querySelectorAll(".cv-link").forEach((link) => {
+    link.href = RESUME_URL;
+    link.hidden = !ok;
+  });
+
+  $("resume").hidden = !ok;
+  $("nav-resume").hidden = !ok;
+
+  setText("card-resume-note", ok
+    ? "Latest resume is available."
+    : "Resume will be added soon.");
+
+  if (ok) setText("resume-status", "Latest resume is available.");
+}
 
 /* CERTIFICATES */
-
 function certificates(list) {
   const ul = $("certificates-list");
-  const status = $("certificates-status");
-
   ul.replaceChildren();
 
   if (!Array.isArray(list) || list.length === 0) {
@@ -377,23 +756,21 @@ function certificates(list) {
       view.textContent = "View Certificate ↗";
       actions.append(view);
 
-      const ext = media.split("?")[0].split(".").pop().toLowerCase();
-
-      if (["jpg", "jpeg", "png", "webp"].includes(ext)) {
+      if (isImage(media)) {
         const preview = document.createElement("button");
         preview.type = "button";
         preview.className = "btn alt sm";
         preview.textContent = "Preview";
-        preview.addEventListener("click", () => {
-          openLb(media, c.title || "Certificate", "image");
-        });
+        preview.addEventListener("click", () =>
+          openLb(media, c.title || "Certificate", "image")
+        );
         actions.append(preview);
       }
     }
 
     if (credential) {
       const verify = document.createElement("a");
-      verify.className = "btn alt sm";
+      verify.className = "btn line sm";
       verify.href = credential;
       verify.target = "_blank";
       verify.rel = "noopener noreferrer";
@@ -402,7 +779,7 @@ function certificates(list) {
     }
 
     const details = document.createElement("div");
-    details.className = "proj-body";
+    details.className = "cert-details";
     details.append(title);
 
     if (issuer.textContent) details.append(issuer);
@@ -413,44 +790,32 @@ function certificates(list) {
     ul.append(li);
   });
 
-  status.textContent = list.length + " certificate(s) available.";
+  setText("certificates-status", list.length + " certificate(s) available.");
 }
 
-/* LOAD CERTIFICATES */
-
 async function loadCertificates() {
-  const status = $("certificates-status");
-  const ul = $("certificates-list");
-
   try {
-    const response = await fetch(
-      CERTIFICATES_URL + "?t=" + Date.now(),
-      { cache: "no-store" }
-    );
+    const response = await fetch(CERTIFICATES_URL + "?t=" + Date.now(), {
+      cache: "no-store"
+    });
 
-    if (!response.ok) {
-      throw new Error("GitHub returned " + response.status);
-    }
+    if (!response.ok) throw new Error("GitHub returned " + response.status);
 
     const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("Invalid certificate data.");
 
-    if (!Array.isArray(data)) {
-      throw new Error("Invalid certificate data.");
-    }
-
+    state.certs = data;
     certificates(data);
-
   } catch (error) {
     console.error("Certificate loading error:", error);
-
-    ul.textContent = "Certificates are temporarily unavailable.";
-    status.textContent =
-      "Please check again after the GitHub Pages update.";
+    $("certificates-list").textContent = "Certificates are temporarily unavailable.";
+    setText("certificates-status", "Please check again after the GitHub Pages update.");
   }
+
+  updateCards();
 }
 
 /* PROJECTS */
-
 function projects(list) {
   const box = $("public-projects");
   box.replaceChildren();
@@ -467,168 +832,146 @@ function projects(list) {
     const src = url(p.image);
 
     if (src) {
-      const im = document.createElement("img");
-      im.src = src;
-      im.alt = p.title || "Project";
-      im.loading = "lazy";
-
-      im.onclick = () => openLb(src, p.title, "image");
-      im.onerror = () => im.remove();
-
-      card.append(im);
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = p.title || "Project";
+      img.loading = "lazy";
+      img.addEventListener("click", () => openLb(src, p.title, "image"));
+      img.onerror = () => img.remove();
+      card.append(img);
     }
 
-    const d = document.createElement("div");
-    d.className = "proj-body";
+    const details = document.createElement("div");
+    details.className = "proj-body";
 
-    const h = document.createElement("h3");
-    h.textContent = p.title || "Untitled";
+    const title = document.createElement("h3");
+    title.textContent = p.title || "Untitled";
 
-    const t = document.createElement("p");
-    t.textContent = p.description || "";
+    const description = document.createElement("p");
+    description.textContent = p.description || "";
 
-    const k = document.createElement("p");
-    k.className = "tech";
-    k.textContent = p.technologies
-      ? "Tech: " + p.technologies
-      : "";
+    const tech = document.createElement("p");
+    tech.className = "tech";
+    tech.textContent = p.technologies ? "Tech: " + p.technologies : "";
 
-    d.append(h, t, k);
+    details.append(title, description, tech);
 
-    [
-      [p.githubUrl, "GitHub ↗"],
-      [p.liveDemoUrl, "Live Demo ↗"]
-    ].forEach(([u, label]) => {
-      const safe = url(u);
+    [[p.githubUrl, "GitHub ↗"], [p.liveDemoUrl, "Live Demo ↗"]].forEach(([value, label]) => {
+      const safe = url(value);
       if (!safe) return;
 
-      const a = document.createElement("a");
-      a.className = "btn sm";
-      a.href = safe;
-      a.textContent = label;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-
-      d.append(a);
+      const link = document.createElement("a");
+      link.className = "btn sm";
+      link.href = safe;
+      link.textContent = label;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      details.append(link);
     });
 
-    card.append(d);
+    card.append(details);
     box.append(card);
   });
 }
 
 /* PUBLIC PORTFOLIO DATA */
-
 (async function () {
   try {
-    const r = await fetch(
-      "./public-data.json?t=" + Date.now(),
-      { cache: "no-store" }
-    );
-
-    if (!r.ok) throw new Error(r.status);
-
-    const d = await r.json();
-    const s = d.settings || {};
-    const p = d.profile || {};
-
-    const title = s.title || "My Portfolio";
-
-    document.title = title;
-
-    [
-      "site-title",
-      "nav-site-title",
-      "footer-site-title",
-      "footer-copyright-title"
-    ].forEach((i) => {
-      $(i).textContent = title;
+    const response = await fetch("./public-data.json?t=" + Date.now(), {
+      cache: "no-store"
     });
 
-    $("footer-tagline").textContent =
-      s.tagline || "Designed and developed by me.";
+    if (!response.ok) throw new Error(response.status);
 
-    $("hero-about").textContent = s.about || "";
-    $("about-text").textContent = p.about || "";
-    $("profile-name").textContent = p.name || "a BCA Student";
-    $("skills-text").textContent = p.skills || "";
-    $("education-text").textContent = p.education || "";
+    const data = await response.json();
+    const settings = data.settings || {};
+    const profile = data.profile || {};
 
-    $("contact-email-display").textContent =
-      okEmail(s.contactEmail) ? "✉ " + s.contactEmail : "";
+    document.title = settings.title || "Rohit Portfolio";
 
-    projects(Array.isArray(d.projects) ? d.projects : []);
+    if (profile.name) {
+      renderName(profile.name);
+      setText("footer-copyright-title", titleCase(profile.name));
+    }
 
-  } catch (e) {
-    console.error("Portfolio data error:", e);
+    setText("footer-tagline", settings.tagline || "Designed and developed with curiosity.");
+    setText("hero-about", settings.tagline || "Building modern, responsive and creative web experiences.");
 
-    $("public-projects").textContent =
-      "Portfolio information is temporarily unavailable.";
+    setText("about-text", profile.about || "");
+    setText("card-about-text", short(profile.about, 170) || "Welcome to my portfolio.");
+    setText("skills-text", profile.skills || "");
+    setText("education-text", profile.education || "");
 
-    $("hero-about").textContent =
-      "Portfolio information is temporarily unavailable.";
+    skillBars(profile.skills);
+
+    setText("contact-email-display",
+      okEmail(settings.contactEmail) ? "✉ " + settings.contactEmail : "");
+
+    state.projects = Array.isArray(data.projects) ? data.projects : [];
+    projects(state.projects);
+    updateCards();
+  } catch (error) {
+    console.error("Portfolio data error:", error);
+
+    setText("public-projects", "Portfolio information is temporarily unavailable.");
+    setText("hero-about", "Portfolio information is temporarily unavailable.");
+    setText("card-about-text", "Information is temporarily unavailable.");
+    setText("card-proj-text", "Information is temporarily unavailable.");
   }
 })();
 
 /* CONTACT FORM */
+$("contact-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
 
-$("contact-form").addEventListener("submit", async function (e) {
-  e.preventDefault();
-
-  const st = $("contact-status");
-  const btn = this.querySelector("button");
+  const status = $("contact-status");
+  const button = this.querySelector("button");
 
   const name = $("name").value.trim();
   const email = $("email").value.trim();
   const message = $("message").value.trim();
 
   if (!name || !message || !okEmail(email)) {
-    st.textContent = "Please fill all fields with a valid email.";
+    status.textContent = "Please fill all fields with a valid email.";
     return;
   }
 
-  btn.disabled = true;
-  st.textContent = "Sending...";
+  button.disabled = true;
+  status.textContent = "Sending...";
 
   try {
-    const r = await fetch(
-      "https://api.web3forms.com/submit",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          access_key: KEY,
-          subject: "New message from your portfolio",
-          from_name: "Portfolio Website",
-          name,
-          email,
-          message
-        })
-      }
-    );
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify({
+        access_key: KEY,
+        subject: "New message from your portfolio",
+        from_name: "Portfolio Website",
+        name,
+        email,
+        message
+      })
+    });
 
-    const j = await r.json();
+    const result = await response.json();
 
-    if (r.ok && j.success) {
-      st.textContent = "Thank you! Your message has been sent.";
+    if (response.ok && result.success) {
+      status.textContent = "Thank you! Your message has been sent.";
       this.reset();
     } else {
-      st.textContent =
-        "Message could not be sent. Please try again later.";
+      status.textContent = "Message could not be sent. Please try again later.";
     }
-
-  } catch {
-    st.textContent = "Network error. Please try again later.";
+  } catch (error) {
+    status.textContent = "Network error. Please try again later.";
   }
 
-  btn.disabled = false;
+  button.disabled = false;
 });
 
 /* TYPING EFFECT */
-
 const words = [
   "BCA Student",
   "Web Developer",
@@ -636,56 +979,54 @@ const words = [
   "Learning Ethical Hacking"
 ];
 
-let w = 0;
-let c = 0;
-let del = false;
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
 
 (function type() {
-  const word = words[w];
+  const word = words[wordIndex];
 
-  c += del ? -1 : 1;
+  charIndex += deleting ? -1 : 1;
+  $("typing-text").textContent = word.slice(0, charIndex);
 
-  $("typing-text").textContent = word.slice(0, c);
+  let delay = deleting ? 65 : 105;
 
-  let ms = del ? 40 : 85;
-
-  if (!del && c === word.length) {
-    ms = 1400;
-    del = true;
-  } else if (del && c === 0) {
-    del = false;
-    w = (w + 1) % words.length;
-    ms = 350;
+  if (!deleting && charIndex === word.length) {
+    delay = 1700;
+    deleting = true;
+  } else if (deleting && charIndex === 0) {
+    deleting = false;
+    wordIndex = (wordIndex + 1) % words.length;
+    delay = 450;
   }
 
-  setTimeout(type, ms);
+  setTimeout(type, delay);
 })();
 
 /* SCROLL REVEAL */
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const io =
-  "IntersectionObserver" in window &&
-  !matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? new IntersectionObserver((en) => {
-        en.forEach((x) => {
-          if (x.isIntersecting) {
-            x.target.classList.add("in");
-            io.unobserve(x.target);
+const observer =
+  "IntersectionObserver" in window && !reducedMotion
+    ? new IntersectionObserver((entries, instance) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            instance.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 })
+      }, { threshold: 0.08 })
     : null;
 
-document.querySelectorAll(".card, .footer").forEach((el) => {
-  if (io) io.observe(el);
-  else el.classList.add("in");
+document.querySelectorAll(".reveal").forEach((element) => {
+  if (observer) observer.observe(element);
+  else element.classList.add("in");
 });
 
-/* START LOADING */
-
+/* START */
 loadCertificates();
 loadResume();
-
+onScroll();
 </script>
 
 <script
@@ -694,7 +1035,7 @@ loadResume();
   src="//gc.zgo.at/count.js">
 </script>
 
-<script src="fx.js" defer></script>
 <script src="assistant.js" defer></script>
+
 </body>
 </html>
